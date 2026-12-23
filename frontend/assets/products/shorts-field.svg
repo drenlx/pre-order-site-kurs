@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 875" role="img" aria-label="Шорты Field — песочный">
+  <defs>
+    <radialGradient id="sh-bg" cx="50%" cy="44%" r="65%">
+      <stop offset="0%" stop-color="#f2efe9"/>
+      <stop offset="100%" stop-color="#e0dbd2"/>
+    </radialGradient>
+    <linearGradient id="sh-leg-l" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b4aa96"/>
+      <stop offset="32%" stop-color="#d3cab8"/>
+      <stop offset="72%" stop-color="#dcd4c3"/>
+      <stop offset="100%" stop-color="#ada38f"/>
+    </linearGradient>
+    <linearGradient id="sh-leg-r" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ada38f"/>
+      <stop offset="28%" stop-color="#dcd4c3"/>
+      <stop offset="68%" stop-color="#d3cab8"/>
+      <stop offset="100%" stop-color="#b4aa96"/>
+    </linearGradient>
+    <filter id="sh-shadow" x="-12%" y="-8%" width="124%" height="120%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#141311" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <rect width="700" height="875" fill="url(#sh-bg)"/>
+  <text x="664" y="138" text-anchor="end" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="148" font-weight="700" fill="#0a0a0a" opacity="0.045">06</text>
+  <g stroke="#0a0a0a" stroke-width="1" opacity="0.16">
+    <path d="M34 34h16M42 26v16M650 34h16M658 26v16M34 832h16M42 824v16M650 832h16M658 824v16"/>
+  </g>
+
+  <g filter="url(#sh-shadow)">
+    <!-- Back waistband interior -->
+    <path d="M214 218 H486 V252 H214 Z" fill="#9a907c" stroke="#181817" stroke-width="2"/>
+    <rect x="336" y="224" width="28" height="14" rx="1" fill="#181817"/>
+    <text x="350" y="235" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="9.5" font-weight="700" fill="#f2efe8">Ф</text>
+
+    <!-- Left wide leg -->
+    <path d="M206 270 L176 594 C226 604 282 604 334 596 L350 458 L350 270 Z" fill="url(#sh-leg-l)" stroke="#181817" stroke-width="2.4" stroke-linejoin="round"/>
+    <!-- Right wide leg -->
+    <path d="M350 270 L350 458 L366 596 C418 604 474 604 524 594 L494 270 Z" fill="url(#sh-leg-r)" stroke="#181817" stroke-width="2.4" stroke-linejoin="round"/>
+
+    <!-- Elasticated gathered waistband -->
+    <path d="M206 226 H494 L496 274 H204 Z" fill="#c7beab" stroke="#181817" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M206 242 H494 M205 258 H495" stroke="#181817" stroke-width="1" stroke-dasharray="4 4" opacity="0.35"/>
+    <!-- Elastic gathers / pleats -->
+    <g stroke="#181817" stroke-width="1.2" opacity="0.28">
+      <path d="M228 228v44 M248 228v44 M270 228v44 M294 228v44 M318 228v44 M382 228v44 M406 228v44 M430 228v44 M452 228v44 M472 228v44"/>
+    </g>
+
+    <!-- Center fly seam -->
+    <path d="M350 274 V458" stroke="#181817" stroke-width="2"/>
+    <path d="M350 274 V416 C350 434 366 436 368 422 V274" fill="none" stroke="#181817" stroke-width="1.1" stroke-dasharray="4 3" opacity="0.45"/>
+
+    <!-- Drawstring eyelets & woven cotton cord -->
+    <circle cx="332" cy="252" r="4.2" fill="#4f4a40" stroke="#181817" stroke-width="1.4"/>
+    <circle cx="368" cy="252" r="4.2" fill="#4f4a40" stroke="#181817" stroke-width="1.4"/>
+    <path d="M332 254 C324 294 316 332 308 368" fill="none" stroke="#f5f1e8" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M332 254 C324 294 316 332 308 368" fill="none" stroke="#181817" stroke-width="1.6" stroke-linecap="round" opacity="0.5"/>
+    <path d="M368 254 C376 294 384 332 392 368" fill="none" stroke="#f5f1e8" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M368 254 C376 294 384 332 392 368" fill="none" stroke="#181817" stroke-width="1.6" stroke-linecap="round" opacity="0.5"/>
+    <!-- Knotted cord tips -->
+    <circle cx="307" cy="370" r="4.5" fill="#ede8dd" stroke="#181817" stroke-width="1.6"/>
+    <circle cx="393" cy="370" r="4.5" fill="#ede8dd" stroke="#181817" stroke-width="1.6"/>
+
+    <!-- Side seam pockets -->
+    <path d="M204 292 C226 332 234 378 230 432" fill="none" stroke="#181817" stroke-width="2"/>
+    <path d="M212 292 C234 332 242 378 238 432" fill="none" stroke="#181817" stroke-width="1" stroke-dasharray="3 3" opacity="0.42"/>
+    <path d="M496 292 C474 332 466 378 470 432" fill="none" stroke="#181817" stroke-width="2"/>
+    <path d="M488 292 C466 332 458 378 462 432" fill="none" stroke="#181817" stroke-width="1" stroke-dasharray="3 3" opacity="0.42"/>
+
+    <!-- Subtle woven hem label & drape highlights -->
+    <path d="M266 310 C260 400 256 490 252 574" fill="none" stroke="#ffffff" stroke-width="6" opacity="0.18"/>
+    <path d="M434 310 C440 400 444 490 448 574" fill="none" stroke="#ffffff" stroke-width="6" opacity="0.18"/>
+    <rect x="444" y="532" width="44" height="18" fill="#181817"/>
+    <text x="466" y="544" text-anchor="middle" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="8.5" font-weight="700" letter-spacing="1.5" fill="#f2efe8">FIELD</text>
+
+    <!-- Double-stitched wide leg hems -->
+    <path d="M178 576 C228 586 282 586 335 578" fill="none" stroke="#181817" stroke-width="1.1" stroke-dasharray="4 4" opacity="0.45"/>
+    <path d="M177 583 C228 593 282 593 334 585" fill="none" stroke="#181817" stroke-width="1.1" stroke-dasharray="4 4" opacity="0.45"/>
+    <path d="M365 578 C418 586 472 586 522 576" fill="none" stroke="#181817" stroke-width="1.1" stroke-dasharray="4 4" opacity="0.45"/>
+    <path d="M366 585 C418 593 472 593 523 583" fill="none" stroke="#181817" stroke-width="1.1" stroke-dasharray="4 4" opacity="0.45"/>
+  </g>
+
+  <g font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11" letter-spacing="2" fill="#5b5852">
+    <text x="34" y="852">ФОРМА / DROP 01</text>
+    <text x="666" y="852" text-anchor="end">ПРЕДЗАКАЗ</text>
+  </g>
+</svg>

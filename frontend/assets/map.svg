@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-label="Схема расположения шоурума ФОРМА на Дизайн-заводе Флакон">
+  <rect width="1200" height="620" fill="#e8e6e0"/>
+  <g fill="#dedad2">
+    <rect x="60" y="60" width="230" height="150"/>
+    <rect x="330" y="60" width="150" height="100"/>
+    <rect x="520" y="60" width="260" height="150"/>
+    <rect x="830" y="60" width="310" height="100"/>
+    <rect x="60" y="260" width="160" height="300"/>
+    <rect x="260" y="260" width="230" height="130"/>
+    <rect x="540" y="260" width="160" height="130"/>
+    <rect x="830" y="260" width="310" height="300"/>
+    <rect x="260" y="460" width="230" height="100"/>
+    <rect x="540" y="460" width="160" height="100"/>
+    <rect x="60" y="260" width="160" height="300" fill="#d8d4ca"/>
+  </g>
+  <g stroke="#f7f5f0" stroke-width="18" fill="none">
+    <path d="M0 230H1200M300 0V620M500 0V620M730 0V620M810 0V620M0 430H1200M0 570H1200"/>
+  </g>
+  <g stroke="#cfccc4" stroke-width="2" fill="none" opacity=".8">
+    <path d="M0 230H1200M300 0V620M500 0V620M730 0V620M810 0V620M0 430H1200M0 570H1200"/>
+  </g>
+  <g font-family="Helvetica,Arial,sans-serif" fill="#5b5852" font-size="16" letter-spacing="2">
+    <text x="80" y="100">БОЛЬШАЯ</text>
+    <text x="80" y="124">НОВОДМИТРОВСКАЯ</text>
+    <text x="350" y="100">ФЛАКОН</text>
+    <text x="880" y="100">ДИЗАЙН-ЗАВОД</text>
+    <text x="880" y="124">ЦЕХ 214</text>
+    <text x="850" y="480">ШОУРУМ</text>
+    <text x="850" y="506">ФОРМА</text>
+  </g>
+  <g transform="translate(690 330)">
+    <circle r="44" fill="#0a0a0a"/>
+    <circle r="16" fill="#e8e6e0"/>
+    <path d="M0 34L-18 6H18Z" fill="#0a0a0a"/>
+    <circle r="60" fill="none" stroke="#0a0a0a" stroke-width="1.5" stroke-dasharray="4 6" opacity=".55"/>
+  </g>
+  <g font-family="Helvetica,Arial,sans-serif" fill="#0a0a0a" font-size="12" letter-spacing="3">
+    <text x="690" y="424" text-anchor="middle">ФОРМА / FLACON</text>
+    <text x="690" y="446" text-anchor="middle" fill="#5b5852">МОСКВА</text>
+  </g>
+</svg>

@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 875" role="img" aria-label="Куртка Work — графит">
+  <defs>
+    <radialGradient id="jk-bg" cx="50%" cy="44%" r="65%">
+      <stop offset="0%" stop-color="#f2efe9"/>
+      <stop offset="100%" stop-color="#e0dbd2"/>
+    </radialGradient>
+    <linearGradient id="jk-body" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2c2c2b"/>
+      <stop offset="18%" stop-color="#41413f"/>
+      <stop offset="48%" stop-color="#4a4a47"/>
+      <stop offset="82%" stop-color="#3a3a38"/>
+      <stop offset="100%" stop-color="#272726"/>
+    </linearGradient>
+    <linearGradient id="jk-sleeve-l" x1="0%" y1="0%" x2="100%" y2="20%">
+      <stop offset="0%" stop-color="#2a2a29"/>
+      <stop offset="50%" stop-color="#434340"/>
+      <stop offset="100%" stop-color="#323230"/>
+    </linearGradient>
+    <linearGradient id="jk-sleeve-r" x1="100%" y1="0%" x2="0%" y2="20%">
+      <stop offset="0%" stop-color="#2a2a29"/>
+      <stop offset="50%" stop-color="#434340"/>
+      <stop offset="100%" stop-color="#323230"/>
+    </linearGradient>
+    <linearGradient id="jk-collar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#343432"/>
+      <stop offset="100%" stop-color="#242423"/>
+    </linearGradient>
+    <filter id="jk-shadow" x="-12%" y="-8%" width="124%" height="120%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#10100f" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <rect width="700" height="875" fill="url(#jk-bg)"/>
+  <text x="664" y="138" text-anchor="end" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="148" font-weight="700" fill="#0a0a0a" opacity="0.045">04</text>
+  <g stroke="#0a0a0a" stroke-width="1" opacity="0.16">
+    <path d="M34 34h16M42 26v16M650 34h16M658 26v16M34 832h16M42 824v16M650 832h16M658 824v16"/>
+  </g>
+
+  <g filter="url(#jk-shadow)">
+    <!-- Back collar stand -->
+    <path d="M294 172 C320 158 380 158 406 172 L400 202 L300 202 Z" fill="#1e1e1d" stroke="#0d0d0d" stroke-width="2"/>
+    <rect x="336" y="176" width="28" height="14" rx="1" fill="#dcd8cf"/>
+    <text x="350" y="187" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="9.5" font-weight="700" fill="#181817">Ф</text>
+
+    <!-- Left structured sleeve -->
+    <path d="M214 212 L134 268 L84 584 L148 598 L198 378 L216 346 Z" fill="url(#jk-sleeve-l)" stroke="#0d0d0d" stroke-width="2.4" stroke-linejoin="round"/>
+    <!-- Left buttoned cuff -->
+    <path d="M84 584 L148 598 L142 632 L79 618 Z" fill="#323230" stroke="#0d0d0d" stroke-width="2.2" stroke-linejoin="round"/>
+    <circle cx="102" cy="609" r="3.6" fill="#a8a59c" stroke="#0d0d0d" stroke-width="1.2"/>
+
+    <!-- Right structured sleeve -->
+    <path d="M486 212 L566 268 L616 584 L552 598 L502 378 L484 346 Z" fill="url(#jk-sleeve-r)" stroke="#0d0d0d" stroke-width="2.4" stroke-linejoin="round"/>
+    <!-- Right buttoned cuff -->
+    <path d="M616 584 L552 598 L558 632 L621 618 Z" fill="#323230" stroke="#0d0d0d" stroke-width="2.2" stroke-linejoin="round"/>
+    <circle cx="598" cy="609" r="3.6" fill="#a8a59c" stroke="#0d0d0d" stroke-width="1.2"/>
+
+    <!-- Main boxy chore/work jacket torso -->
+    <path d="M294 172 L214 212 L198 378 L206 716 C272 726 428 726 494 716 L502 378 L486 212 L406 172 L350 208 Z" fill="url(#jk-body)" stroke="#0d0d0d" stroke-width="2.4" stroke-linejoin="round"/>
+
+    <!-- Bottom structured waistband -->
+    <path d="M206 686 L494 686 L494 716 C428 726 272 726 206 716 Z" fill="#343432" stroke="#0d0d0d" stroke-width="2"/>
+
+    <!-- Contrast workwear topstitching -->
+    <g stroke="#d8d4ca" stroke-width="1" stroke-dasharray="4 4" opacity="0.48" fill="none">
+      <path d="M214 212 L198 378 M486 212 L502 378"/>
+      <path d="M210 296 H490"/>
+      <path d="M208 692 H492"/>
+    </g>
+
+    <!-- Central placket & gunmetal snap buttons -->
+    <rect x="336" y="206" width="28" height="512" fill="#353533" stroke="#0d0d0d" stroke-width="1.8"/>
+    <path d="M340 210 V714 M360 210 V714" stroke="#d8d4ca" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.5"/>
+    <g fill="#b5b2a8" stroke="#0d0d0d" stroke-width="1.5">
+      <circle cx="350" cy="242" r="5.2"/>
+      <circle cx="350" cy="330" r="5.2"/>
+      <circle cx="350" cy="418" r="5.2"/>
+      <circle cx="350" cy="506" r="5.2"/>
+      <circle cx="350" cy="594" r="5.2"/>
+      <circle cx="350" cy="672" r="5.2"/>
+    </g>
+    <g fill="#6d6b65">
+      <circle cx="350" cy="242" r="2"/>
+      <circle cx="350" cy="330" r="2"/>
+      <circle cx="350" cy="418" r="2"/>
+      <circle cx="350" cy="506" r="2"/>
+      <circle cx="350" cy="594" r="2"/>
+      <circle cx="350" cy="672" r="2"/>
+    </g>
+
+    <!-- Folded structured workwear collar flaps -->
+    <path d="M294 172 L350 208 L314 256 L266 210 Z" fill="url(#jk-collar)" stroke="#0d0d0d" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M406 172 L350 208 L386 256 L434 210 Z" fill="url(#jk-collar)" stroke="#0d0d0d" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M275 210 L313 248 M425 210 L387 248" stroke="#d8d4ca" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.45"/>
+
+    <!-- Two chest utility flap pockets -->
+    <g>
+      <!-- Left chest pocket -->
+      <rect x="236" y="330" width="84" height="92" rx="2" fill="#3a3a38" stroke="#0d0d0d" stroke-width="2"/>
+      <path d="M234 330 H322 V358 L278 370 L234 358 Z" fill="#323230" stroke="#0d0d0d" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="278" cy="354" r="3.4" fill="#b5b2a8" stroke="#0d0d0d" stroke-width="1.2"/>
+      <path d="M242 336 H314 M242 416 H314" stroke="#d8d4ca" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.42"/>
+      <!-- Right chest pocket -->
+      <rect x="380" y="330" width="84" height="92" rx="2" fill="#3a3a38" stroke="#0d0d0d" stroke-width="2"/>
+      <path d="M378 330 H466 V358 L422 370 L378 358 Z" fill="#323230" stroke="#0d0d0d" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="422" cy="354" r="3.4" fill="#b5b2a8" stroke="#0d0d0d" stroke-width="1.2"/>
+      <path d="M386 336 H458 M386 416 H458" stroke="#d8d4ca" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.42"/>
+    </g>
+
+    <!-- Two lower patch pockets -->
+    <g>
+      <rect x="230" y="514" width="90" height="122" rx="2" fill="#3a3a38" stroke="#0d0d0d" stroke-width="2"/>
+      <path d="M236 522 H314 M236 628 H314" stroke="#d8d4ca" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.42"/>
+      <rect x="380" y="514" width="90" height="122" rx="2" fill="#3a3a38" stroke="#0d0d0d" stroke-width="2"/>
+      <path d="M386 522 H464 M386 628 H464" stroke="#d8d4ca" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.42"/>
+      <!-- Small woven brand tab on left pocket -->
+      <rect x="230" y="534" width="22" height="10" fill="#141414" stroke="#d8d4ca" stroke-width="0.8"/>
+      <text x="241" y="542" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="6.5" font-weight="700" fill="#f2efe8">Ф</text>
+    </g>
+
+    <text x="278" y="476" text-anchor="middle" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="8.5" font-weight="600" letter-spacing="2.5" fill="#d8d4ca" opacity="0.72">WORK / 04</text>
+  </g>
+
+  <g font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11" letter-spacing="2" fill="#5b5852">
+    <text x="34" y="852">ФОРМА / DROP 01</text>
+    <text x="666" y="852" text-anchor="end">ПРЕДЗАКАЗ</text>
+  </g>
+</svg>

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 875" role="img" aria-label="Лонгслив Signal — белый">
+  <defs>
+    <radialGradient id="ls-bg" cx="50%" cy="44%" r="65%">
+      <stop offset="0%" stop-color="#f2efe9"/>
+      <stop offset="100%" stop-color="#e2ddd4"/>
+    </radialGradient>
+    <linearGradient id="ls-body" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e5e1d8"/>
+      <stop offset="14%" stop-color="#f7f5f0"/>
+      <stop offset="50%" stop-color="#fcfbf8"/>
+      <stop offset="86%" stop-color="#f3f0e9"/>
+      <stop offset="100%" stop-color="#dfdbd2"/>
+    </linearGradient>
+    <linearGradient id="ls-sleeve-l" x1="0%" y1="0%" x2="100%" y2="25%">
+      <stop offset="0%" stop-color="#dcd8cf"/>
+      <stop offset="45%" stop-color="#f5f2ec"/>
+      <stop offset="100%" stop-color="#e8e4dc"/>
+    </linearGradient>
+    <linearGradient id="ls-sleeve-r" x1="100%" y1="0%" x2="0%" y2="25%">
+      <stop offset="0%" stop-color="#dcd8cf"/>
+      <stop offset="45%" stop-color="#f5f2ec"/>
+      <stop offset="100%" stop-color="#e8e4dc"/>
+    </linearGradient>
+    <linearGradient id="ls-neck-in" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d2cdc3"/>
+      <stop offset="100%" stop-color="#ece8e0"/>
+    </linearGradient>
+    <filter id="ls-shadow" x="-12%" y="-8%" width="124%" height="120%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#141311" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <!-- Editorial studio backdrop -->
+  <rect width="700" height="875" fill="url(#ls-bg)"/>
+  <text x="664" y="138" text-anchor="end" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="148" font-weight="700" fill="#0a0a0a" opacity="0.045">01</text>
+  <g stroke="#0a0a0a" stroke-width="1" opacity="0.16">
+    <path d="M34 34h16M42 26v16M650 34h16M658 26v16M34 832h16M42 824v16M650 832h16M658 824v16"/>
+  </g>
+
+  <!-- Garment group -->
+  <g filter="url(#ls-shadow)">
+    <!-- Back neck inside -->
+    <path d="M294 176 C318 164 382 164 406 176 L398 208 C374 222 326 222 302 208 Z" fill="url(#ls-neck-in)" stroke="#181817" stroke-width="2"/>
+    <!-- Brand woven neck tag -->
+    <rect x="336" y="182" width="28" height="16" rx="1" fill="#141413"/>
+    <text x="350" y="194" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="10" font-weight="700" fill="#f7f5f0">Ф</text>
+
+    <!-- Left long sleeve -->
+    <path d="M222 204 L148 256 L84 568 L138 584 L196 364 L222 332 Z" fill="url(#ls-sleeve-l)" stroke="#181817" stroke-width="2.4" stroke-linejoin="round"/>
+    <!-- Left sleeve cuff (ribbed) -->
+    <path d="M84 568 L138 584 L131 612 L80 597 Z" fill="#eae6dd" stroke="#181817" stroke-width="2.2" stroke-linejoin="round"/>
+    <g stroke="#181817" stroke-width="0.9" opacity="0.28">
+      <path d="M93 571 L89 599 M104 574 L100 603 M115 577 L110 606 M126 580 L121 609"/>
+    </g>
+    <!-- Left sleeve graphic stripes -->
+    <g fill="#141413">
+      <polygon points="109,446 164,462 161,475 106,459"/>
+      <polygon points="103,474 157,490 154,503 100,487"/>
+      <polygon points="97,502 150,518 147,531 94,515"/>
+    </g>
+
+    <!-- Right long sleeve -->
+    <path d="M478 204 L552 256 L616 568 L562 584 L504 364 L478 332 Z" fill="url(#ls-sleeve-r)" stroke="#181817" stroke-width="2.4" stroke-linejoin="round"/>
+    <!-- Right sleeve cuff (ribbed) -->
+    <path d="M616 568 L562 584 L569 612 L620 597 Z" fill="#eae6dd" stroke="#181817" stroke-width="2.2" stroke-linejoin="round"/>
+    <g stroke="#181817" stroke-width="0.9" opacity="0.28">
+      <path d="M607 571 L611 599 M596 574 L600 603 M585 577 L590 606 M574 580 L579 609"/>
+    </g>
+    <!-- Right sleeve graphic stripes -->
+    <g fill="#141413">
+      <polygon points="591,446 536,462 539,475 594,459"/>
+      <polygon points="597,474 543,490 546,503 600,487"/>
+      <polygon points="603,502 550,518 553,531 606,515"/>
+    </g>
+
+    <!-- Main torso -->
+    <path d="M294 176 C312 222 388 222 406 176 L478 204 L504 364 L490 718 C430 730 270 730 210 718 L196 364 L222 204 Z" fill="url(#ls-body)" stroke="#181817" stroke-width="2.4" stroke-linejoin="round"/>
+
+    <!-- Dropped shoulder seam lines -->
+    <path d="M222 204 C216 258 208 310 196 364" fill="none" stroke="#181817" stroke-width="1.3" opacity="0.35"/>
+    <path d="M478 204 C484 258 492 310 504 364" fill="none" stroke="#181817" stroke-width="1.3" opacity="0.35"/>
+
+    <!-- Collar ribbed band -->
+    <path d="M286 179 C308 232 392 232 414 179 L404 172 C386 214 314 214 296 172 Z" fill="#efece5" stroke="#181817" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M292 184 C314 226 386 226 408 184" fill="none" stroke="#181817" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.35"/>
+
+    <!-- Subtle fabric drape shadows -->
+    <path d="M236 330 C246 440 242 560 232 694" fill="none" stroke="#b9b4aa" stroke-width="6" stroke-linecap="round" opacity="0.22"/>
+    <path d="M464 330 C454 440 458 560 468 694" fill="none" stroke="#b9b4aa" stroke-width="6" stroke-linecap="round" opacity="0.22"/>
+    <path d="M214 702 C272 714 428 714 486 702" fill="none" stroke="#181817" stroke-width="1.1" stroke-dasharray="4 4" opacity="0.4"/>
+    <path d="M213 708 C272 720 428 720 487 708" fill="none" stroke="#181817" stroke-width="1.1" stroke-dasharray="4 4" opacity="0.4"/>
+
+    <!-- Chest graphic: SIGNAL / DROP 01 -->
+    <g transform="translate(350 424)">
+      <circle r="76" fill="none" stroke="#141413" stroke-width="1.8"/>
+      <circle r="58" fill="none" stroke="#141413" stroke-width="1" stroke-dasharray="3 3"/>
+      <path d="M-92 0 h26 M66 0 h26 M0 -92 v26 M0 66 v26" stroke="#141413" stroke-width="1.2" opacity="0.55"/>
+      <text y="6" text-anchor="middle" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="4" fill="#141413">SIGNAL</text>
+      <text y="26" text-anchor="middle" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="8.5" font-weight="600" letter-spacing="3.5" fill="#141413" opacity="0.72">DROP 01</text>
+    </g>
+    <text x="350" y="566" text-anchor="middle" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="9.5" letter-spacing="3.5" fill="#141413" opacity="0.48">HEAVY JERSEY · 240 GSM</text>
+  </g>
+
+  <!-- Editorial footer marks -->
+  <g font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11" letter-spacing="2" fill="#5b5852">
+    <text x="34" y="852">ФОРМА / DROP 01</text>
+    <text x="666" y="852" text-anchor="end">ПРЕДЗАКАЗ</text>
+  </g>
+</svg>

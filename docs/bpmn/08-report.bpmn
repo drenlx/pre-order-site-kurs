@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_Process_Report" targetNamespace="http://forma.local/bpmn">
+  <bpmn:process id="Process_Report" name="Формирование отчётности" isExecutable="true">
+    <bpmn:startEvent id="Start_1" name="Открыть отчётность">
+      <bpmn:outgoing>Flow_01</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Task_Period" name="Выбрать период">
+      <bpmn:incoming>Flow_01</bpmn:incoming>
+      <bpmn:outgoing>Flow_02</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Task_Collect" name="Выбрать предзаказы за период">
+      <bpmn:incoming>Flow_02</bpmn:incoming>
+      <bpmn:outgoing>Flow_03</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Task_Aggregate" name="Агрегировать суммы и статусы">
+      <bpmn:incoming>Flow_03</bpmn:incoming>
+      <bpmn:outgoing>Flow_04</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="GW_Data" name="Есть данные?">
+      <bpmn:incoming>Flow_04</bpmn:incoming>
+      <bpmn:outgoing>Flow_05</bpmn:outgoing>
+      <bpmn:outgoing>Flow_08</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Task_Chart" name="Построить график и топ товаров">
+      <bpmn:incoming>Flow_05</bpmn:incoming>
+      <bpmn:outgoing>Flow_06</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="Task_View" name="Просмотреть или скачать CSV">
+      <bpmn:incoming>Flow_06</bpmn:incoming>
+      <bpmn:outgoing>Flow_07</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="End_Ok" name="Отчёт сформирован">
+      <bpmn:incoming>Flow_07</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="End_Empty" name="Нет данных за период">
+      <bpmn:incoming>Flow_08</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_01" sourceRef="Start_1" targetRef="Task_Period"/>
+    <bpmn:sequenceFlow id="Flow_02" sourceRef="Task_Period" targetRef="Task_Collect"/>
+    <bpmn:sequenceFlow id="Flow_03" sourceRef="Task_Collect" targetRef="Task_Aggregate"/>
+    <bpmn:sequenceFlow id="Flow_04" sourceRef="Task_Aggregate" targetRef="GW_Data"/>
+    <bpmn:sequenceFlow id="Flow_05" sourceRef="GW_Data" targetRef="Task_Chart" name="Да">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression"><![CDATA[${hasData == true}]]></bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_06" sourceRef="Task_Chart" targetRef="Task_View"/>
+    <bpmn:sequenceFlow id="Flow_07" sourceRef="Task_View" targetRef="End_Ok"/>
+    <bpmn:sequenceFlow id="Flow_08" sourceRef="GW_Data" targetRef="End_Empty" name="Нет">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression"><![CDATA[${hasData == false}]]></bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Process_Report">
+      <bpmndi:BPMNShape id="Shape_Start_1" bpmnElement="Start_1">
+        <dc:Bounds x="40" y="210" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Period" bpmnElement="Task_Period">
+        <dc:Bounds x="120" y="192" width="140" height="72"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Collect" bpmnElement="Task_Collect">
+        <dc:Bounds x="300" y="192" width="140" height="72"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Aggregate" bpmnElement="Task_Aggregate">
+        <dc:Bounds x="480" y="192" width="140" height="72"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_GW_Data" bpmnElement="GW_Data">
+        <dc:Bounds x="670" y="203" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Chart" bpmnElement="Task_Chart">
+        <dc:Bounds x="790" y="150" width="140" height="72"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_View" bpmnElement="Task_View">
+        <dc:Bounds x="970" y="150" width="140" height="72"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_Ok" bpmnElement="End_Ok">
+        <dc:Bounds x="1160" y="168" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_Empty" bpmnElement="End_Empty">
+        <dc:Bounds x="677" y="330" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_Flow_01" bpmnElement="Flow_01">
+        <di:waypoint x="76" y="228"/>
+        <di:waypoint x="120" y="228"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_02" bpmnElement="Flow_02">
+        <di:waypoint x="260" y="228"/>
+        <di:waypoint x="300" y="228"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_03" bpmnElement="Flow_03">
+        <di:waypoint x="440" y="228"/>
+        <di:waypoint x="480" y="228"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_04" bpmnElement="Flow_04">
+        <di:waypoint x="620" y="228"/>
+        <di:waypoint x="670" y="228"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_05" bpmnElement="Flow_05">
+        <di:waypoint x="720" y="228"/>
+        <di:waypoint x="755" y="228"/>
+        <di:waypoint x="755" y="186"/>
+        <di:waypoint x="790" y="186"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_06" bpmnElement="Flow_06">
+        <di:waypoint x="930" y="186"/>
+        <di:waypoint x="970" y="186"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_07" bpmnElement="Flow_07">
+        <di:waypoint x="1110" y="186"/>
+        <di:waypoint x="1160" y="186"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_08" bpmnElement="Flow_08">
+        <di:waypoint x="695" y="253"/>
+        <di:waypoint x="695" y="291.5"/>
+        <di:waypoint x="695" y="291.5"/>
+        <di:waypoint x="695" y="330"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

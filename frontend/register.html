@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Регистрация — ФОРМА</title>
+  <meta name="description" content="Регистрация в веб-системе предзаказа ФОРМА.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Дроп 01 / весна 2027</span>
+        <span>Предзаказ открыт</span>
+        <span>Бесплатная доставка от 13 900 ₽</span>
+        <span>ФОРМА / Москва</span>
+        <span>Дроп 01 / весна 2027</span>
+        <span>Предзаказ открыт</span>
+        <span>Бесплатная доставка от 13 900 ₽</span>
+        <span>ФОРМА / Москва</span>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="ФОРМА — на главную">
+        <span class="brand__mark">Ф</span>
+        <span class="brand__name">Форма</span>
+      </a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="index.html#collection">Новое</a>
+        <a href="category-top.html">Верх</a>
+        <a href="category-bottom.html">Низ</a>
+        <a href="category-accessories.html">Аксессуары</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" type="button" data-open-search aria-label="Поиск">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+        </button>
+        <a class="icon-btn cart-btn" href="cart.html" aria-label="Корзина">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.5l2 11h11l2-8H7"/><circle cx="9.5" cy="19" r="1"/><circle cx="17" cy="19" r="1"/></svg>
+          <span class="cart-btn__count" data-cart-count>0</span>
+        </a>
+        <button class="icon-btn menu-btn" type="button" data-open-menu aria-label="Меню">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="auth-layout">
+        <div class="form-card auth-card">
+          <span class="auth-kicker">Новый клиент</span>
+          <h1 class="auth-title">Регистрация</h1>
+          <p class="form-card__sub">Создайте аккаунт, чтобы оформлять предзаказы и видеть их статусы.</p>
+
+          <form id="register-form" novalidate>
+            <div class="field" data-field="name">
+              <label for="register-name">Имя</label>
+              <input id="register-name" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться">
+              <span class="field__error"></span>
+            </div>
+            <div class="field" data-field="email">
+              <label for="register-email">Email</label>
+              <input id="register-email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+              <span class="field__error"></span>
+            </div>
+            <div class="field" data-field="password">
+              <label for="register-password">Пароль</label>
+              <input id="register-password" name="password" type="password" autocomplete="new-password" placeholder="Минимум 8 символов">
+              <span class="field__error"></span>
+            </div>
+            <div class="field" data-field="passwordConfirm">
+              <label for="register-password-confirm">Повторите пароль</label>
+              <input id="register-password-confirm" name="passwordConfirm" type="password" autocomplete="new-password" placeholder="Ещё раз пароль">
+              <span class="field__error"></span>
+            </div>
+            <label class="check-row" data-field="consent">
+              <input type="checkbox" id="register-consent">
+              <span>Согласен с обработкой персональных данных и условиями предзаказа</span>
+            </label>
+            <button type="submit" class="btn btn--black btn--full">Создать аккаунт</button>
+            <div class="form-status" id="auth-status" hidden></div>
+          </form>
+
+          <p class="auth-switch">Уже есть аккаунт? <a href="login.html">Войти</a></p>
+        </div>
+
+        <aside class="auth-aside">
+          <span class="auth-aside__mark">Ф</span>
+          <h2>Что даёт аккаунт</h2>
+          <ul class="auth-points">
+            <li>История предзаказов и их статусы.</li>
+            <li>Отмена нового предзаказа в один клик.</li>
+            <li>Быстрое оформление без повторного ввода контактов.</li>
+          </ul>
+          <a class="story__link" href="index.html#collection">Смотреть дроп</a>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> ФОРМА</span>
+        <span>Предзаказ · дроп 01</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/auth.js" defer></script>
+</body>
+</html>

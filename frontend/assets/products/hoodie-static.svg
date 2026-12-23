@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 875" role="img" aria-label="Худи Static — серый меланж">
+  <defs>
+    <radialGradient id="hd-bg" cx="50%" cy="44%" r="65%">
+      <stop offset="0%" stop-color="#f2efe9"/>
+      <stop offset="100%" stop-color="#e1dcd3"/>
+    </radialGradient>
+    <pattern id="hd-melange" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="none"/>
+      <circle cx="1.5" cy="1.5" r="0.65" fill="#5e5c56" opacity="0.16"/>
+      <circle cx="4.5" cy="4.2" r="0.6" fill="#ffffff" opacity="0.22"/>
+    </pattern>
+    <linearGradient id="hd-body" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9e9b93"/>
+      <stop offset="15%" stop-color="#bebbb3"/>
+      <stop offset="50%" stop-color="#cbc8c0"/>
+      <stop offset="85%" stop-color="#b5b2aa"/>
+      <stop offset="100%" stop-color="#949189"/>
+    </linearGradient>
+    <linearGradient id="hd-sleeve-l" x1="0%" y1="0%" x2="100%" y2="20%">
+      <stop offset="0%" stop-color="#98958d"/>
+      <stop offset="50%" stop-color="#c3c0b8"/>
+      <stop offset="100%" stop-color="#a8a59d"/>
+    </linearGradient>
+    <linearGradient id="hd-sleeve-r" x1="100%" y1="0%" x2="0%" y2="20%">
+      <stop offset="0%" stop-color="#98958d"/>
+      <stop offset="50%" stop-color="#c3c0b8"/>
+      <stop offset="100%" stop-color="#a8a59d"/>
+    </linearGradient>
+    <linearGradient id="hd-hood" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c5c2ba"/>
+      <stop offset="100%" stop-color="#a19e96"/>
+    </linearGradient>
+    <linearGradient id="hd-hood-in" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7c7972"/>
+      <stop offset="100%" stop-color="#9e9b93"/>
+    </linearGradient>
+    <linearGradient id="hd-pocket" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c2bfb7"/>
+      <stop offset="100%" stop-color="#aeaba3"/>
+    </linearGradient>
+    <filter id="hd-shadow" x="-12%" y="-8%" width="124%" height="120%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#141311" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <rect width="700" height="875" fill="url(#hd-bg)"/>
+  <text x="664" y="138" text-anchor="end" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="148" font-weight="700" fill="#0a0a0a" opacity="0.045">03</text>
+  <g stroke="#0a0a0a" stroke-width="1" opacity="0.16">
+    <path d="M34 34h16M42 26v16M650 34h16M658 26v16M34 832h16M42 824v16M650 832h16M658 824v16"/>
+  </g>
+
+  <g filter="url(#hd-shadow)">
+    <!-- Full-length left dropped sleeve -->
+    <path d="M214 216 L132 276 L78 588 L142 604 L196 382 L218 352 Z" fill="url(#hd-sleeve-l)" stroke="#181817" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M214 216 L132 276 L78 588 L142 604 L196 382 L218 352 Z" fill="url(#hd-melange)"/>
+    <!-- Left ribbed cuff -->
+    <path d="M78 588 L142 604 L134 646 L76 631 Z" fill="#a8a59d" stroke="#181817" stroke-width="2.2" stroke-linejoin="round"/>
+    <g stroke="#181817" stroke-width="1" opacity="0.3">
+      <path d="M89 591 L85 633 M101 594 L97 636 M113 597 L108 639 M125 600 L120 642 M135 602 L129 644"/>
+    </g>
+
+    <!-- Full-length right dropped sleeve -->
+    <path d="M486 216 L568 276 L622 588 L558 604 L504 382 L482 352 Z" fill="url(#hd-sleeve-r)" stroke="#181817" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M486 216 L568 276 L622 588 L558 604 L504 382 L482 352 Z" fill="url(#hd-melange)"/>
+    <!-- Right ribbed cuff -->
+    <path d="M622 588 L558 604 L566 646 L624 631 Z" fill="#a8a59d" stroke="#181817" stroke-width="2.2" stroke-linejoin="round"/>
+    <g stroke="#181817" stroke-width="1" opacity="0.3">
+      <path d="M611 591 L615 633 M599 594 L603 636 M587 597 L592 639 M575 600 L580 642 M565 602 L571 644"/>
+    </g>
+
+    <!-- Main heavy fleece torso -->
+    <path d="M276 196 L214 216 L196 382 L204 686 L496 686 L504 382 L486 216 L424 196 Z" fill="url(#hd-body)" stroke="#181817" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M276 196 L214 216 L196 382 L204 686 L496 686 L504 382 L486 216 L424 196 Z" fill="url(#hd-melange)"/>
+
+    <!-- Ribbed bottom hem waistband -->
+    <path d="M204 684 L496 684 L492 732 C430 742 270 742 208 732 Z" fill="#a9a69e" stroke="#181817" stroke-width="2.4" stroke-linejoin="round"/>
+    <g stroke="#181817" stroke-width="1" opacity="0.26">
+      <path d="M224 685v48 M242 685v50 M260 685v51 M278 685v52 M296 685v53 M314 685v53 M332 685v54 M350 685v54 M368 685v54 M386 685v53 M404 685v53 M422 685v52 M440 685v51 M458 685v50 M476 685v48"/>
+    </g>
+
+    <!-- Armhole seam topstitching -->
+    <path d="M214 216 C206 274 200 326 196 382" fill="none" stroke="#181817" stroke-width="1.3" opacity="0.4"/>
+    <path d="M486 216 C494 274 500 326 504 382" fill="none" stroke="#181817" stroke-width="1.3" opacity="0.4"/>
+
+    <!-- Double-lined layered hood (realistic draped silhouette) -->
+    <path d="M262 214 C244 134 282 94 350 94 C418 94 456 134 438 214 C416 254 378 262 350 256 C322 262 284 254 262 214 Z" fill="url(#hd-hood)" stroke="#181817" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M262 214 C244 134 282 94 350 94 C418 94 456 134 438 214 C416 254 378 262 350 256 C322 262 284 254 262 214 Z" fill="url(#hd-melange)"/>
+    <!-- Inner hood lining shadow -->
+    <path d="M292 206 C284 148 310 120 350 120 C390 120 416 148 408 206 C394 234 368 242 350 242 C332 242 306 234 292 206 Z" fill="url(#hd-hood-in)" stroke="#181817" stroke-width="2"/>
+    <!-- Overlapping front hood crossover fold -->
+    <path d="M272 214 C300 246 334 252 368 240" fill="none" stroke="#181817" stroke-width="2"/>
+    <path d="M428 214 C400 246 366 252 332 240" fill="none" stroke="#181817" stroke-width="2"/>
+    <!-- Hood center seam -->
+    <path d="M350 94 V120" stroke="#181817" stroke-width="1.4" opacity="0.45"/>
+
+    <!-- Metal eyelets & drawstrings -->
+    <circle cx="322" cy="242" r="4.5" fill="#444340" stroke="#181817" stroke-width="1.5"/>
+    <circle cx="378" cy="242" r="4.5" fill="#444340" stroke="#181817" stroke-width="1.5"/>
+    <path d="M322 246 C318 286 317 318 315 352" fill="none" stroke="#1d1d1c" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M378 246 C382 286 383 318 385 352" fill="none" stroke="#1d1d1c" stroke-width="4.5" stroke-linecap="round"/>
+    <!-- Metal aglet tips -->
+    <rect x="312" y="346" width="6" height="14" rx="2" fill="#706e69" stroke="#181817" stroke-width="1.2"/>
+    <rect x="382" y="346" width="6" height="14" rx="2" fill="#706e69" stroke="#181817" stroke-width="1.2"/>
+
+    <!-- Kangaroo pouch pocket -->
+    <path d="M262 528 L438 528 L462 642 L238 642 Z" fill="url(#hd-pocket)" stroke="#181817" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M262 528 L438 528 L462 642 L238 642 Z" fill="url(#hd-melange)"/>
+    <!-- Pocket side openings & topstitching -->
+    <path d="M262 528 L238 642" stroke="#181817" stroke-width="2.6"/>
+    <path d="M438 528 L462 642" stroke="#181817" stroke-width="2.6"/>
+    <path d="M268 536 L432 536 M246 635 L454 635" stroke="#181817" stroke-width="1" stroke-dasharray="4 4" opacity="0.45"/>
+
+    <!-- Subtle body side creases -->
+    <path d="M230 370 C240 460 234 550 226 672" fill="none" stroke="#6e6b64" stroke-width="6" stroke-linecap="round" opacity="0.16"/>
+    <path d="M470 370 C460 460 466 550 474 672" fill="none" stroke="#6e6b64" stroke-width="6" stroke-linecap="round" opacity="0.16"/>
+
+    <!-- Chest embroidery: STATIC -->
+    <g transform="translate(350 420)">
+      <path d="M-86 -26 H86 M-86 30 H86" stroke="#181817" stroke-width="1.4" opacity="0.65"/>
+      <text y="6" text-anchor="middle" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="30" font-weight="700" letter-spacing="6" fill="#181817">STATIC</text>
+      <text y="22" text-anchor="middle" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="8.5" font-weight="600" letter-spacing="3.5" fill="#181817" opacity="0.65">HEAVY FLEECE · 380 GSM</text>
+    </g>
+  </g>
+
+  <g font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11" letter-spacing="2" fill="#5b5852">
+    <text x="34" y="852">ФОРМА / DROP 01</text>
+    <text x="666" y="852" text-anchor="end">ПРЕДЗАКАЗ</text>
+  </g>
+</svg>

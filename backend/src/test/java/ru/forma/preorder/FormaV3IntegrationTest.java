@@ -1,0 +1,357 @@
+package ru.forma.preorder;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import ru.forma.preorder.config.AppConfig;
+import ru.forma.preorder.config.JsonMapper;
+
+import java.math.BigDecimal;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.nio.file.Path;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Map;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class FormaV3IntegrationTest {
+    private PreorderServerApplication.ServerHandle server;
+    private HttpClient client;
+    private String baseUrl;
+
+    @BeforeEach
+    void setUp() throws Exception {
+        AppConfig cfg = new AppConfig(
+                0,
+                "test",
+                "jdbc:h2:mem:forma_v3_test_" + System.nanoTime() + ";MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1",
+                "sa",
+                "",
+                "classpath:db/migration/postgresql",
+                "test-secret-key-for-forma-v3-pure-java-promocodes-tests-0123456789",
+                86_400_000L,
+                Path.of("../frontend").toAbsolutePath().normalize()
+        );
+        server = PreorderServerApplication.start(cfg);
+        baseUrl = "http://localhost:" + server.port();
+        client = HttpClient.newHttpClient();
+    }
+
+    @AfterEach
+    void tearDown() {
+        if (server != null) server.close();
+    }
+
+    private HttpResponse<String> req(String method, String path, Object body, String token) throws Exception {
+        HttpRequest.Builder b = HttpRequest.newBuilder(URI.create(baseUrl + path))
+                .header("Accept", "application/json");
+        if (token != null) b.header("Authorization", "Bearer " + token);
+        if (body != null) {
+            String json = JsonMapper.INSTANCE.writeValueAsString(body);
+            b.header("Content-Type", "application/json")
+                    .method(method, HttpRequest.BodyPublishers.ofString(json));
+        } else {
+            b.method(method, HttpRequest.BodyPublishers.noBody());
+        }
+        return client.send(b.build(), HttpResponse.BodyHandlers.ofString());
+    }
+
+    private String login(String email, String password) throws Exception {
+        HttpResponse<String> res = req("POST", "/api/auth/login",
+                Map.of("email", email, "password", password), null);
+        assertEquals(200, res.statusCode(), res.body());
+        return JsonMapper.INSTANCE.readTree(res.body()).get("token").asText();
+    }
+
+    @Test
+    @DisplayName("1. Каталог возвращает поразмерные остатки по каждому товару (product_sizes)")
+    void catalogHasPerSizeStock() throws Exception {
+        HttpResponse<String> res = req("GET", "/api/products/1", null, null);
+        assertEquals(200, res.statusCode());
+        JsonNode p = JsonMapper.INSTANCE.readTree(res.body());
+        assertEquals("Лонгслив Signal", p.get("name").asText());
+        assertEquals(5, p.get("sizes").size());
+        // Size L had limit 4 and 1 seeded preorder -> available 3
+        boolean foundL = false;
+        for (JsonNode s : p.get("sizes")) {
+            if ("L".equals(s.get("label").asText())) {
+                foundL = true;
+                assertEquals(4, s.get("stockLimit").asInt());
+                assertEquals(1, s.get("reservedQuantity").asInt());
+                assertEquals(3, s.get("availableQuantity").asInt());
+            }
+        }
+        assertTrue(foundL);
+    }
+
+    @Test
+    @DisplayName("2. Фильтрация каталога по размеру и категории на сервере")
+    void filterBySizeAndCategory() throws Exception {
+        HttpResponse<String> xs = req("GET", "/api/products?size=XS", null, null);
+        assertEquals(200, xs.statusCode());
+        assertEquals(3, JsonMapper.INSTANCE.readTree(xs.body()).size());
+
+        HttpResponse<String> catBottomM = req("GET", "/api/products?categoryId=2&size=M", null, null);
+        assertEquals(200, catBottomM.statusCode());
+        assertEquals(2, JsonMapper.INSTANCE.readTree(catBottomM.body()).size());
+    }
+
+    @Test
+    @DisplayName("3. Поразмерный предзаказ уменьшает остаток только выбранного размера, не затрагивая другие")
+    void perSizePreorderIsolation() throws Exception {
+        String token = login("client@forma.store", "client12345");
+        HttpResponse<String> order = req("POST", "/api/preorders",
+                Map.of("productId", 1, "size", "S", "quantity", 2, "comment", "Тест размера S"), token);
+        assertEquals(201, order.statusCode(), order.body());
+
+        JsonNode p = JsonMapper.INSTANCE.readTree(req("GET", "/api/products/1", null, null).body());
+        for (JsonNode s : p.get("sizes")) {
+            if ("S".equals(s.get("label").asText())) assertEquals(1, s.get("availableQuantity").asInt());
+            if ("M".equals(s.get("label").asText())) assertEquals(5, s.get("availableQuantity").asInt());
+        }
+
+        // Ordering 2 more of S when only 1 left must fail with 409
+        HttpResponse<String> over = req("POST", "/api/preorders",
+                Map.of("productId", 1, "size", "S", "quantity", 2), token);
+        assertEquals(409, over.statusCode());
+    }
+
+    @Test
+    @DisplayName("4. Пополнение отдельного размера администратором через API и добавление нового размера")
+    void replenishExistingAndNewSize() throws Exception {
+        String admin = login("admin@forma.store", "admin12345");
+        HttpResponse<String> res = req("POST", "/api/admin/products/1/sizes/replenish",
+                Map.of("sizeLabel", "XS", "amount", 5), admin);
+        assertEquals(200, res.statusCode(), res.body());
+        JsonNode p = JsonMapper.INSTANCE.readTree(res.body());
+        for (JsonNode s : p.get("sizes")) {
+            if ("XS".equals(s.get("label").asText())) assertEquals(7, s.get("stockLimit").asInt());
+        }
+
+        HttpResponse<String> addXxl = req("POST", "/api/admin/products/1/sizes/replenish",
+                Map.of("sizeLabel", "XXL", "amount", 3), admin);
+        assertEquals(200, addXxl.statusCode());
+        assertEquals(6, JsonMapper.INSTANCE.readTree(addXxl.body()).get("sizes").size());
+    }
+
+    @Test
+    @DisplayName("5. Валидация процентного (FORMA10) и фиксированного (WELCOME500) промокода из SQL")
+    void validatePercentAndFixedPromoCodes() throws Exception {
+        HttpResponse<String> r1 = req("POST", "/api/promocodes/validate",
+                Map.of("code", "forma10", "orderAmount", 5990), null);
+        assertEquals(200, r1.statusCode(), r1.body());
+        JsonNode b1 = JsonMapper.INSTANCE.readTree(r1.body());
+        assertTrue(b1.get("valid").asBoolean());
+        assertEquals("FORMA10", b1.get("code").asText());
+        assertEquals(0, new BigDecimal("599.00").compareTo(b1.get("discountAmount").decimalValue()));
+        assertEquals(0, new BigDecimal("5391.00").compareTo(b1.get("finalAmount").decimalValue()));
+
+        HttpResponse<String> r2 = req("POST", "/api/promocodes/validate",
+                Map.of("code", "WELCOME500", "orderAmount", 3990), null);
+        assertEquals(200, r2.statusCode(), r2.body());
+        JsonNode b2 = JsonMapper.INSTANCE.readTree(r2.body());
+        assertEquals(0, new BigDecimal("500.00").compareTo(b2.get("discountAmount").decimalValue()));
+        assertEquals(0, new BigDecimal("3490.00").compareTo(b2.get("finalAmount").decimalValue()));
+    }
+
+    @Test
+    @DisplayName("6. Отказ промокода при сумме ниже min_order_amount (DROP20 требует >= 7000 ₽)")
+    void promoMinOrderAmountCheck() throws Exception {
+        HttpResponse<String> low = req("POST", "/api/promocodes/validate",
+                Map.of("code", "DROP20", "orderAmount", 4000), null);
+        assertEquals(409, low.statusCode());
+
+        HttpResponse<String> ok = req("POST", "/api/promocodes/validate",
+                Map.of("code", "DROP20", "orderAmount", 7490), null);
+        assertEquals(200, ok.statusCode());
+        assertEquals(0, new BigDecimal("1498.00").compareTo(
+                JsonMapper.INSTANCE.readTree(ok.body()).get("discountAmount").decimalValue()));
+    }
+
+    @Test
+    @DisplayName("7. Оформление предзаказа с промокодом сохраняет скидку и увеличивает used_count в SQL")
+    void createPreorderWithPromoCodeIncrementsUsage() throws Exception {
+        String token = login("client@forma.store", "client12345");
+        String admin = login("admin@forma.store", "admin12345");
+
+        HttpResponse<String> order = req("POST", "/api/preorders",
+                Map.of("productId", 3, "size", "L", "quantity", 1, "promoCode", "DROP20", "comment", "Скидка 20%"), token);
+        assertEquals(201, order.statusCode(), order.body());
+        JsonNode o = JsonMapper.INSTANCE.readTree(order.body());
+        assertEquals("DROP20", o.get("promoCode").asText());
+        assertEquals(0, new BigDecimal("1498.00").compareTo(o.get("discountAmount").decimalValue()));
+        assertEquals(0, new BigDecimal("5992.00").compareTo(o.get("totalPrice").decimalValue()));
+
+        JsonNode promos = JsonMapper.INSTANCE.readTree(req("GET", "/api/admin/promocodes", null, admin).body());
+        boolean checked = false;
+        for (JsonNode pc : promos) {
+            if ("DROP20".equals(pc.get("code").asText())) {
+                checked = true;
+                assertEquals(1, pc.get("usedCount").asInt());
+                assertEquals(49, pc.get("remainingUses").asInt());
+            }
+        }
+        assertTrue(checked);
+    }
+
+    @Test
+    @DisplayName("8. CRUD промокодов администратором: создание, деактивация (блокирует применение), удаление")
+    void adminPromoCodeCrudAndToggle() throws Exception {
+        String admin = login("admin@forma.store", "admin12345");
+
+        HttpResponse<String> created = req("POST", "/api/admin/promocodes", Map.of(
+                "code", "VIP15",
+                "discountType", "PERCENT",
+                "discountValue", 15,
+                "minOrderAmount", 1000,
+                "maxUses", 10,
+                "expiresAt", LocalDate.now().plusDays(30).toString()
+        ), admin);
+        assertEquals(201, created.statusCode(), created.body());
+        long id = JsonMapper.INSTANCE.readTree(created.body()).get("id").asLong();
+
+        // Duplicate blocked with 409
+        assertEquals(409, req("POST", "/api/admin/promocodes", Map.of(
+                "code", "VIP15", "discountType", "PERCENT", "discountValue", 10
+        ), admin).statusCode());
+
+        // Toggle inactive -> validate returns 409
+        HttpResponse<String> toggled = req("PATCH", "/api/admin/promocodes/" + id + "/toggle", null, admin);
+        assertEquals(200, toggled.statusCode());
+        assertFalse(JsonMapper.INSTANCE.readTree(toggled.body()).get("active").asBoolean());
+
+        assertEquals(409, req("POST", "/api/promocodes/validate",
+                Map.of("code", "VIP15", "orderAmount", 5000), null).statusCode());
+
+        // Delete
+        assertEquals(204, req("DELETE", "/api/admin/promocodes/" + id, null, admin).statusCode());
+    }
+
+    @Test
+    @DisplayName("9. Истекший промокод и промокод с исчерпанным лимитом отклоняются с 409")
+    void expiredAndExhaustedPromoRejected() throws Exception {
+        String admin = login("admin@forma.store", "admin12345");
+        String clientToken = login("client@forma.store", "client12345");
+
+        req("POST", "/api/admin/promocodes", Map.of(
+                "code", "OLD2020", "discountType", "FIXED", "discountValue", 300,
+                "expiresAt", LocalDate.now().minusDays(1).toString()
+        ), admin);
+        assertEquals(409, req("POST", "/api/promocodes/validate",
+                Map.of("code", "OLD2020", "orderAmount", 5000), null).statusCode());
+
+        req("POST", "/api/admin/promocodes", Map.of(
+                "code", "ONCE500", "discountType", "FIXED", "discountValue", 500, "maxUses", 1
+        ), admin);
+        assertEquals(201, req("POST", "/api/preorders",
+                Map.of("productId", 2, "size", "M", "quantity", 1, "promoCode", "ONCE500"), clientToken).statusCode());
+        assertEquals(409, req("POST", "/api/preorders",
+                Map.of("productId", 2, "size", "M", "quantity", 1, "promoCode", "ONCE500"), clientToken).statusCode());
+    }
+
+    @Test
+    @DisplayName("10. Регистрация, дубликат email (409) и RBAC для /api/admin/promocodes (401/403)")
+    void authAndPromoRbac() throws Exception {
+        assertEquals(401, req("GET", "/api/admin/promocodes", null, null).statusCode());
+        String clientToken = login("client@forma.store", "client12345");
+        assertEquals(403, req("GET", "/api/admin/promocodes", null, clientToken).statusCode());
+
+        HttpResponse<String> reg = req("POST", "/api/auth/register",
+                Map.of("name", "Тест Клиент", "email", "new@forma.store", "password", "password123"), null);
+        assertEquals(201, reg.statusCode());
+        assertEquals(409, req("POST", "/api/auth/register",
+                Map.of("name", "Тест Клиент", "email", "new@forma.store", "password", "password123"), null).statusCode());
+    }
+
+    @Test
+    @DisplayName("11. Отмена предзаказа клиентом освобождает остаток конкретного размера")
+    void cancelRestoresSizeStock() throws Exception {
+        String token = login("client@forma.store", "client12345");
+        long id = JsonMapper.INSTANCE.readTree(
+                req("POST", "/api/preorders", Map.of("productId", 4, "size", "XL", "quantity", 1), token).body()
+        ).get("id").asLong();
+
+        // XL had limit 1 -> now 0 -> second order fails
+        assertEquals(409, req("POST", "/api/preorders",
+                Map.of("productId", 4, "size", "XL", "quantity", 1), token).statusCode());
+
+        assertEquals(200, req("PATCH", "/api/preorders/" + id + "/cancel", null, token).statusCode());
+
+        // Now XL is back to 1 -> succeeds
+        assertEquals(201, req("POST", "/api/preorders",
+                Map.of("productId", 4, "size", "XL", "quantity", 1), token).statusCode());
+    }
+
+    @Test
+    @DisplayName("12. Жизненный цикл статусов заказа администратором и запрет невалидного перехода")
+    void adminStatusLifecycle() throws Exception {
+        String admin = login("admin@forma.store", "admin12345");
+        assertEquals(200, req("PATCH", "/api/admin/preorders/1/status", Map.of("status", "CONFIRMED"), admin).statusCode());
+        assertEquals(200, req("PATCH", "/api/admin/preorders/1/status", Map.of("status", "READY"), admin).statusCode());
+        assertEquals(200, req("PATCH", "/api/admin/preorders/1/status", Map.of("status", "COMPLETED"), admin).statusCode());
+        assertEquals(409, req("PATCH", "/api/admin/preorders/1/status", Map.of("status", "CANCELLED"), admin).statusCode());
+    }
+
+    @Test
+    @DisplayName("13. Создание товара администратором с поразмерной сеткой и отчёт с учётом скидок")
+    void adminCreateProductWithSizesAndDiscountedReport() throws Exception {
+        String admin = login("admin@forma.store", "admin12345");
+        Map<String, Object> payload = Map.ofEntries(
+                Map.entry("name", "Зип-худи Night"),
+                Map.entry("categoryId", 1),
+                Map.entry("price", 8900),
+                Map.entry("color", "Чёрный"),
+                Map.entry("status", "ACTIVE"),
+                Map.entry("sizes", List.of(Map.of("label", "M", "stockLimit", 3), Map.of("label", "L", "stockLimit", 4)))
+        );
+        HttpResponse<String> created = req("POST", "/api/admin/products", payload, admin);
+        assertEquals(201, created.statusCode(), created.body());
+        JsonNode p = JsonMapper.INSTANCE.readTree(created.body());
+        assertEquals(7, p.get("stockLimit").asInt());
+        assertEquals(2, p.get("sizes").size());
+
+        // Report reflects discounted totalPrice of preorder #1 (5391 + 7490 + 4980 = 17861)
+        JsonNode rep = JsonMapper.INSTANCE.readTree(req("GET", "/api/admin/reports/summary", null, admin).body());
+        assertEquals(0, new BigDecimal("17861.00").compareTo(rep.get("totalAmount").decimalValue()));
+    }
+
+    @Test
+    @DisplayName("14. Прямая JDBC-проверка SQL-таблиц и представлений (promo_codes, v_promo_codes_stats, v_product_size_stock, v_user_preorders)")
+    void directJdbcVerificationOfAllSqlViews() throws Exception {
+        try (Connection c = server.databaseManager().getConnection()) {
+            try (PreparedStatement ps = c.prepareStatement("SELECT COUNT(*) FROM promo_codes");
+                 ResultSet rs = ps.executeQuery()) {
+                assertTrue(rs.next());
+                assertEquals(3, rs.getInt(1));
+            }
+            try (PreparedStatement ps = c.prepareStatement("SELECT code, used_count, total_discount_given FROM v_promo_codes_stats WHERE code = 'FORMA10'");
+                 ResultSet rs = ps.executeQuery()) {
+                assertTrue(rs.next());
+                assertEquals("FORMA10", rs.getString("code"));
+                assertEquals(1, rs.getInt("used_count"));
+                assertEquals(0, new BigDecimal("599.00").compareTo(rs.getBigDecimal("total_discount_given")));
+            }
+            try (PreparedStatement ps = c.prepareStatement("SELECT COUNT(*) FROM v_product_size_stock");
+                 ResultSet rs = ps.executeQuery()) {
+                assertTrue(rs.next());
+                assertEquals(29, rs.getInt(1));
+            }
+            try (PreparedStatement ps = c.prepareStatement("SELECT promo_code, discount_amount, total_price FROM v_user_preorders WHERE preorder_id = 1");
+                 ResultSet rs = ps.executeQuery()) {
+                assertTrue(rs.next());
+                assertEquals("FORMA10", rs.getString("promo_code"));
+                assertEquals(0, new BigDecimal("599.00").compareTo(rs.getBigDecimal("discount_amount")));
+                assertEquals(0, new BigDecimal("5391.00").compareTo(rs.getBigDecimal("total_price")));
+            }
+        }
+    }
+}

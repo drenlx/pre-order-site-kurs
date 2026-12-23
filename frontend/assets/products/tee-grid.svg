@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 875" role="img" aria-label="Футболка Grid — чёрный">
+  <defs>
+    <radialGradient id="tg-bg" cx="50%" cy="44%" r="65%">
+      <stop offset="0%" stop-color="#f1eee7"/>
+      <stop offset="100%" stop-color="#e0dbd2"/>
+    </radialGradient>
+    <linearGradient id="tg-body" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#141414"/>
+      <stop offset="18%" stop-color="#262625"/>
+      <stop offset="48%" stop-color="#2e2e2d"/>
+      <stop offset="82%" stop-color="#20201f"/>
+      <stop offset="100%" stop-color="#121212"/>
+    </linearGradient>
+    <linearGradient id="tg-sleeve-l" x1="0%" y1="0%" x2="100%" y2="30%">
+      <stop offset="0%" stop-color="#151515"/>
+      <stop offset="55%" stop-color="#2a2a29"/>
+      <stop offset="100%" stop-color="#1c1c1b"/>
+    </linearGradient>
+    <linearGradient id="tg-sleeve-r" x1="100%" y1="0%" x2="0%" y2="30%">
+      <stop offset="0%" stop-color="#151515"/>
+      <stop offset="55%" stop-color="#2a2a29"/>
+      <stop offset="100%" stop-color="#1c1c1b"/>
+    </linearGradient>
+    <filter id="tg-shadow" x="-12%" y="-8%" width="124%" height="120%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#0d0d0c" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <rect width="700" height="875" fill="url(#tg-bg)"/>
+  <text x="664" y="138" text-anchor="end" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="148" font-weight="700" fill="#0a0a0a" opacity="0.045">02</text>
+  <g stroke="#0a0a0a" stroke-width="1" opacity="0.16">
+    <path d="M34 34h16M42 26v16M650 34h16M658 26v16M34 832h16M42 824v16M650 832h16M658 824v16"/>
+  </g>
+
+  <g filter="url(#tg-shadow)">
+    <!-- Back neck inside -->
+    <path d="M292 178 C316 164 384 164 408 178 L400 214 C374 228 326 228 300 214 Z" fill="#101010" stroke="#080808" stroke-width="2"/>
+    <!-- Brand tag -->
+    <rect x="336" y="185" width="28" height="16" rx="1" fill="#f2efe8"/>
+    <text x="350" y="197" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="10" font-weight="700" fill="#101010">Ф</text>
+
+    <!-- Left dropped sleeve -->
+    <path d="M220 206 L124 274 L148 408 L216 382 L220 330 Z" fill="url(#tg-sleeve-l)" stroke="#080808" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M145 393 L213 367" fill="none" stroke="#ffffff" stroke-width="1" stroke-dasharray="3 4" opacity="0.24"/>
+
+    <!-- Right dropped sleeve -->
+    <path d="M480 206 L576 274 L552 408 L484 382 L480 330 Z" fill="url(#tg-sleeve-r)" stroke="#080808" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M555 393 L487 367" fill="none" stroke="#ffffff" stroke-width="1" stroke-dasharray="3 4" opacity="0.24"/>
+
+    <!-- Main boxy torso -->
+    <path d="M292 178 C312 228 388 228 408 178 L480 206 L496 374 L490 718 C428 730 272 730 210 718 L204 374 L220 206 Z" fill="url(#tg-body)" stroke="#080808" stroke-width="2.4" stroke-linejoin="round"/>
+
+    <!-- Shoulder seam details -->
+    <path d="M220 206 C214 260 208 318 204 374" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.16"/>
+    <path d="M480 206 C486 260 492 318 496 374" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.16"/>
+
+    <!-- Thick ribbed crew collar -->
+    <path d="M284 181 C308 238 392 238 416 181 L405 173 C386 220 314 220 295 173 Z" fill="#1a1a19" stroke="#080808" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M291 186 C313 230 387 230 409 186" fill="none" stroke="#ffffff" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.22"/>
+
+    <!-- Subtle fabric highlight folds -->
+    <path d="M242 332 C252 450 248 560 240 692" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity="0.04"/>
+    <path d="M458 332 C448 450 452 560 460 692" fill="none" stroke="#000000" stroke-width="8" stroke-linecap="round" opacity="0.16"/>
+
+    <!-- Bottom hem double stitching -->
+    <path d="M214 702 C272 714 428 714 486 702" fill="none" stroke="#ffffff" stroke-width="1" stroke-dasharray="4 4" opacity="0.22"/>
+    <path d="M213 708 C272 720 428 720 487 708" fill="none" stroke="#ffffff" stroke-width="1" stroke-dasharray="4 4" opacity="0.22"/>
+
+    <!-- Architectural GRID chest print -->
+    <g transform="translate(350 416)">
+      <rect x="-84" y="-84" width="168" height="168" fill="none" stroke="#f2efe8" stroke-width="1.6" opacity="0.88"/>
+      <g stroke="#f2efe8" stroke-width="0.9" opacity="0.45">
+        <path d="M-28 -84 V84 M28 -84 V84 M-84 -28 H84 M-84 28 H84"/>
+      </g>
+      <rect x="-28" y="-28" width="56" height="56" fill="#f2efe8"/>
+      <text y="6" text-anchor="middle" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#141414">01</text>
+      <rect x="28" y="28" width="56" height="56" fill="#2233dd" opacity="0.92"/>
+      <text x="56" y="61" text-anchor="middle" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" fill="#f2efe8">Ф</text>
+      <text y="114" text-anchor="middle" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="600" letter-spacing="4" fill="#f2efe8" opacity="0.82">GRID / DROP 01</text>
+    </g>
+  </g>
+
+  <g font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11" letter-spacing="2" fill="#5b5852">
+    <text x="34" y="852">ФОРМА / DROP 01</text>
+    <text x="666" y="852" text-anchor="end">ПРЕДЗАКАЗ</text>
+  </g>
+</svg>

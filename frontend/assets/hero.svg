@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Кампания ДРОП 01 — предзаказ">
+  <defs>
+    <radialGradient id="h-bg" cx="50%" cy="42%" r="68%">
+      <stop offset="0%" stop-color="#2c2c2a"/>
+      <stop offset="56%" stop-color="#171716"/>
+      <stop offset="100%" stop-color="#0b0b0a"/>
+    </radialGradient>
+    <linearGradient id="h-garment" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#dfdbd2"/>
+      <stop offset="18%" stop-color="#f5f3ed"/>
+      <stop offset="50%" stop-color="#fcfbf8"/>
+      <stop offset="82%" stop-color="#f1eee7"/>
+      <stop offset="100%" stop-color="#dad6cd"/>
+    </linearGradient>
+    <linearGradient id="h-sleeve" x1="0%" y1="0%" x2="100%" y2="25%">
+      <stop offset="0%" stop-color="#d8d4cb"/>
+      <stop offset="50%" stop-color="#f3f0e9"/>
+      <stop offset="100%" stop-color="#e5e1d8"/>
+    </linearGradient>
+    <filter id="h-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer>
+    </filter>
+    <filter id="h-drop" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="26" stdDeviation="24" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#h-bg)"/>
+
+  <!-- Editorial architectural grid lines -->
+  <g stroke="#f2efe8" stroke-width="1" opacity="0.06">
+    <path d="M260 0 V1000 M1340 0 V1000 M0 200 H1600 M0 800 H1600"/>
+  </g>
+  <g opacity="0.065" fill="none" stroke="#f2efe8" font-family="Helvetica Neue,Helvetica,Arial,sans-serif">
+    <text x="1220" y="790" text-anchor="middle" font-size="680" font-weight="700" stroke-width="3">01</text>
+  </g>
+  <g stroke="#f2efe8" opacity="0.14">
+    <path d="M72 120h56M100 92v56M1528 880h-56M1500 852v56"/>
+    <path d="M72 880h120M72 880v-120" stroke-width="1"/>
+  </g>
+  <rect x="72" y="176" width="6" height="76" fill="#2233dd"/>
+  <text x="72" y="300" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="14" letter-spacing="5" fill="#9a978f" transform="rotate(90 72 300)">ПРЕДЗАКАЗ / ВЕСНА 2027</text>
+
+  <!-- Hero garment silhouette: Longsleeve Signal -->
+  <g transform="translate(450 24) rotate(-3 350 420)" filter="url(#h-drop)">
+    <!-- Back neck inside -->
+    <path d="M294 176 C318 164 382 164 406 176 L398 208 C374 222 326 222 302 208 Z" fill="#d5d0c6" stroke="#0d0d0d" stroke-width="2.2"/>
+    <rect x="336" y="182" width="28" height="16" rx="1" fill="#141413"/>
+    <text x="350" y="194" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="10" font-weight="700" fill="#f7f5f0">Ф</text>
+
+    <!-- Left long sleeve -->
+    <path d="M222 204 L148 256 L84 568 L138 584 L196 364 L222 332 Z" fill="url(#h-sleeve)" stroke="#0d0d0d" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M84 568 L138 584 L131 612 L80 597 Z" fill="#e6e2d9" stroke="#0d0d0d" stroke-width="2.2"/>
+    <g fill="#141413">
+      <polygon points="109,446 164,462 161,475 106,459"/>
+      <polygon points="103,474 157,490 154,503 100,487"/>
+      <polygon points="97,502 150,518 147,531 94,515"/>
+    </g>
+
+    <!-- Right long sleeve -->
+    <path d="M478 204 L552 256 L616 568 L562 584 L504 364 L478 332 Z" fill="url(#h-sleeve)" stroke="#0d0d0d" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M616 568 L562 584 L569 612 L620 597 Z" fill="#e6e2d9" stroke="#0d0d0d" stroke-width="2.2"/>
+    <g fill="#141413">
+      <polygon points="591,446 536,462 539,475 594,459"/>
+      <polygon points="597,474 543,490 546,503 600,487"/>
+      <polygon points="603,502 550,518 553,531 606,515"/>
+    </g>
+
+    <!-- Torso -->
+    <path d="M294 176 C312 222 388 222 406 176 L478 204 L504 364 L490 718 C430 730 270 730 210 718 L196 364 L222 204 Z" fill="url(#h-garment)" stroke="#0d0d0d" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- Ribbed collar -->
+    <path d="M286 179 C308 232 392 232 414 179 L404 172 C386 214 314 214 296 172 Z" fill="#efece5" stroke="#0d0d0d" stroke-width="2.2"/>
+    <!-- Chest graphic -->
+    <g transform="translate(350 404)">
+      <circle r="80" fill="none" stroke="#141413" stroke-width="1.8"/>
+      <circle r="60" fill="none" stroke="#141413" stroke-width="1" stroke-dasharray="3 3"/>
+      <path d="M-96 0 h26 M70 0 h26 M0 -96 v26 M0 70 v26" stroke="#141413" stroke-width="1.2" opacity="0.55"/>
+      <text y="7" text-anchor="middle" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="24" font-weight="700" letter-spacing="4" fill="#141413">SIGNAL</text>
+      <text y="28" text-anchor="middle" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="9" font-weight="600" letter-spacing="3.5" fill="#141413" opacity="0.72">DROP 01</text>
+    </g>
+    <text x="350" y="544" text-anchor="middle" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="10" letter-spacing="4" fill="#141413" opacity="0.5">HEAVY JERSEY · 240 GSM</text>
+  </g>
+
+  <g font-family="Helvetica Neue,Helvetica,Arial,sans-serif" fill="#f2efe8">
+    <text x="72" y="930" font-size="12" letter-spacing="5" opacity="0.6">ФОРМА / DROP 01</text>
+    <text x="1528" y="930" text-anchor="end" font-size="12" letter-spacing="5" opacity="0.6">МОСКВА / 2027</text>
+  </g>
+  <rect width="1600" height="1000" filter="url(#h-grain)" opacity="0.5"/>
+</svg>

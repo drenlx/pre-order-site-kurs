@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Контакты — ФОРМА</title>
+  <meta name="description" content="Контакты ФОРМА: шоурум на «Флаконе», доставка, оплата и возврат предзаказов.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Дроп 01 / весна 2027</span>
+        <span>Предзаказ открыт</span>
+        <span>Бесплатная доставка от 13 900 ₽</span>
+        <span>ФОРМА / Москва</span>
+        <span>Дроп 01 / весна 2027</span>
+        <span>Предзаказ открыт</span>
+        <span>Бесплатная доставка от 13 900 ₽</span>
+        <span>ФОРМА / Москва</span>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="ФОРМА — на главную">
+        <span class="brand__mark">Ф</span>
+        <span class="brand__name">Форма</span>
+      </a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="index.html#collection">Новое</a>
+        <a href="category-top.html">Верх</a>
+        <a href="category-bottom.html">Низ</a>
+        <a href="category-accessories.html">Аксессуары</a>
+        <a class="is-active" href="contacts.html">Контакты</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" type="button" data-open-search aria-label="Поиск">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+        </button>
+        <a class="icon-btn cart-btn" href="cart.html" aria-label="Корзина">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.5l2 11h11l2-8H7"/><circle cx="9.5" cy="19" r="1"/><circle cx="17" cy="19" r="1"/></svg>
+          <span class="cart-btn__count" data-cart-count>0</span>
+        </a>
+        <button class="icon-btn menu-btn" type="button" data-open-menu aria-label="Меню">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-head">
+        <h1>Контакты</h1>
+        <p class="page-head__sub">Шоурум и выдача предзаказов — дизайн-завод «Флакон». Отвечаем ежедневно с 12:00 до 21:00.</p>
+      </section>
+
+      <section class="contacts-layout">
+        <div class="contacts-info">
+          <div class="info-item">
+            <div class="info-item__label">Шоурум</div>
+            <div class="info-item__value">Москва, Большая Новодмитровская, 36<br>Дизайн-завод «Флакон», строение 4</div>
+          </div>
+          <div class="info-item">
+            <div class="info-item__label">Телефон</div>
+            <div class="info-item__value"><a href="tel:+74951204001">+7 (495) 120-40-01</a></div>
+          </div>
+          <div class="info-item">
+            <div class="info-item__label">Почта</div>
+            <div class="info-item__value"><a href="mailto:hello@forma.store">hello@forma.store</a></div>
+          </div>
+          <div class="info-item">
+            <div class="info-item__label">Часы работы</div>
+            <div class="info-item__value">Ежедневно, 12:00–21:00<br>Выдача предзаказов — по уведомлению</div>
+          </div>
+          <p class="contacts-note">По вопросам предзаказов пишите на почту — укажите номер заявки из личного кабинета. Отвечаем в течение рабочего дня.</p>
+        </div>
+
+        <div class="form-card">
+          <h2>Написать нам</h2>
+          <p class="form-card__sub">Оставьте сообщение — ответим на указанный email.</p>
+          <form id="contact-form" novalidate>
+            <div class="field" data-field="name">
+              <label for="contact-name">Имя</label>
+              <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться">
+              <span class="field__error"></span>
+            </div>
+            <div class="field" data-field="email">
+              <label for="contact-email">Email</label>
+              <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+              <span class="field__error"></span>
+            </div>
+            <div class="field" data-field="message">
+              <label for="contact-message">Сообщение</label>
+              <textarea id="contact-message" name="message" maxlength="1000" placeholder="Чем можем помочь?"></textarea>
+              <span class="field__error"></span>
+            </div>
+            <label class="check-row" data-field="consent">
+              <input type="checkbox" id="contact-consent">
+              <span>Согласен с обработкой персональных данных</span>
+            </label>
+            <button type="submit" class="btn btn--black btn--full">Отправить</button>
+            <div class="form-status" id="contact-status" hidden></div>
+          </form>
+        </div>
+      </section>
+
+      <div class="map-block">
+        <img src="assets/map.svg" alt="Схема проезда до шоурума ФОРМА на «Флаконе»">
+        <span class="map-block__label">Москва · Дизайн-завод «Флакон»</span>
+      </div>
+
+      <section class="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Доставка, оплата и возврат</h2>
+        <div class="accordions">
+          <details class="acc" id="delivery">
+            <summary>Как работает доставка предзаказа</summary>
+            <div class="acc__body">
+              <p>Доставка по Москве — 490 ₽, бесплатно при заказе от 13 900 ₽. По России отправляем СДЭК: стоимость рассчитывается по тарифу после подтверждения заказа.</p>
+            </div>
+          </details>
+          <details class="acc" id="payment">
+            <summary>Когда и как нужно оплатить</summary>
+            <div class="acc__body">
+              <p>Предзаказ не требует предоплаты. Оплата происходит при получении в шоуруме или при вручении курьером.</p>
+            </div>
+          </details>
+          <details class="acc" id="return">
+            <summary>Можно ли отменить предзаказ</summary>
+            <div class="acc__body">
+              <p>Новый предзаказ можно отменить в личном кабинете. После подтверждения отмена — через администратора. После получения товара действуют стандартные правила возврата в течение 14 дней.</p>
+            </div>
+          </details>
+          <details class="acc">
+            <summary>Когда поступит дроп</summary>
+            <div class="acc__body">
+              <p>Плановое поступление — весна 2027. Точные даты по каждой вещи указаны в карточке товара. После поступления вы получите письмо и уведомление в личном кабинете.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-brand__mark">Ф</span>
+          <p class="footer-brand__text">Одежда по предзаказу. Небольшие тиражи, плотные материалы и спокойный дизайн. Дроп 01 — весна 2027.</p>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col__title">Каталог</div>
+          <a href="category-top.html">Верх</a>
+          <a href="category-bottom.html">Низ</a>
+          <a href="category-accessories.html">Аксессуары</a>
+          <a href="index.html#collection">Все товары</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col__title">Покупателям</div>
+          <a href="contacts.html#delivery">Доставка</a>
+          <a href="contacts.html#payment">Оплата</a>
+          <a href="contacts.html#return">Возврат</a>
+          <a href="cart.html">Корзина</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col__title">Контакты</div>
+          <a href="tel:+74951204001">+7 (495) 120-40-01</a>
+          <a href="mailto:hello@forma.store">hello@forma.store</a>
+          <a href="contacts.html">Москва, «Флакон»</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> ФОРМА</span>
+        <span>Предзаказ · дроп 01</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/contacts.js" defer></script>
+</body>
+</html>

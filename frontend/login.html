@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вход — ФОРМА</title>
+  <meta name="description" content="Вход в личный кабинет ФОРМА.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Дроп 01 / весна 2027</span>
+        <span>Предзаказ открыт</span>
+        <span>Бесплатная доставка от 13 900 ₽</span>
+        <span>ФОРМА / Москва</span>
+        <span>Дроп 01 / весна 2027</span>
+        <span>Предзаказ открыт</span>
+        <span>Бесплатная доставка от 13 900 ₽</span>
+        <span>ФОРМА / Москва</span>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="ФОРМА — на главную">
+        <span class="brand__mark">Ф</span>
+        <span class="brand__name">Форма</span>
+      </a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="index.html#collection">Новое</a>
+        <a href="category-top.html">Верх</a>
+        <a href="category-bottom.html">Низ</a>
+        <a href="category-accessories.html">Аксессуары</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" type="button" data-open-search aria-label="Поиск">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+        </button>
+        <a class="icon-btn cart-btn" href="cart.html" aria-label="Корзина">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.5l2 11h11l2-8H7"/><circle cx="9.5" cy="19" r="1"/><circle cx="17" cy="19" r="1"/></svg>
+          <span class="cart-btn__count" data-cart-count>0</span>
+        </a>
+        <button class="icon-btn menu-btn" type="button" data-open-menu aria-label="Меню">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="auth-layout">
+        <div class="form-card auth-card">
+          <span class="auth-kicker">Личный кабинет</span>
+          <h1 class="auth-title">Вход</h1>
+          <p class="form-card__sub">Войдите, чтобы оформить предзаказ и следить за его статусом.</p>
+
+          <form id="login-form" novalidate>
+            <div class="field" data-field="email">
+              <label for="login-email">Email</label>
+              <input id="login-email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+              <span class="field__error"></span>
+            </div>
+            <div class="field" data-field="password">
+              <label for="login-password">Пароль</label>
+              <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Минимум 8 символов">
+              <span class="field__error"></span>
+            </div>
+            <button type="submit" class="btn btn--black btn--full">Войти</button>
+            <div class="form-status" id="auth-status" hidden></div>
+          </form>
+
+          <p class="auth-switch">Нет аккаунта? <a href="register.html">Зарегистрироваться</a></p>
+
+          <div class="demo-block">
+            <span class="demo-block__title">Демо-доступ</span>
+            <div class="demo-block__row">
+              <button type="button" class="demo-btn" data-demo="client">Клиент</button>
+              <button type="button" class="demo-btn" data-demo="admin">Администратор</button>
+            </div>
+            <span class="demo-block__hint">client@forma.store / client12345<br>admin@forma.store / admin12345</span>
+          </div>
+        </div>
+
+        <aside class="auth-aside">
+          <span class="auth-aside__mark">Ф</span>
+          <h2>Предзаказ — это просто</h2>
+          <ul class="auth-points">
+            <li>Выберите вещь и размер из дропа.</li>
+            <li>Оставьте заявку без оплаты.</li>
+            <li>Мы подтвердим предзаказ и сообщим о поступлении.</li>
+          </ul>
+          <a class="story__link" href="index.html#collection">Перейти в каталог</a>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> ФОРМА</span>
+        <span>Предзаказ · дроп 01</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/auth.js" defer></script>
+</body>
+</html>

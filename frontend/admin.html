@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Админ-панель — ФОРМА</title>
+  <meta name="description" content="Панель администратора веб-системы предзаказа ФОРМА.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Дроп 01 / весна 2027</span>
+        <span>Предзаказ открыт</span>
+        <span>Бесплатная доставка от 13 900 ₽</span>
+        <span>ФОРМА / Москва</span>
+        <span>Дроп 01 / весна 2027</span>
+        <span>Предзаказ открыт</span>
+        <span>Бесплатная доставка от 13 900 ₽</span>
+        <span>ФОРМА / Москва</span>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="ФОРМА — на главную">
+        <span class="brand__mark">Ф</span>
+        <span class="brand__name">Форма</span>
+      </a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="index.html#collection">Новое</a>
+        <a href="category-top.html">Верх</a>
+        <a href="category-bottom.html">Низ</a>
+        <a href="category-accessories.html">Аксессуары</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" type="button" data-open-search aria-label="Поиск">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+        </button>
+        <a class="icon-btn cart-btn" href="cart.html" aria-label="Корзина">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.5l2 11h11l2-8H7"/><circle cx="9.5" cy="19" r="1"/><circle cx="17" cy="19" r="1"/></svg>
+          <span class="cart-btn__count" data-cart-count>0</span>
+        </a>
+        <button class="icon-btn menu-btn" type="button" data-open-menu aria-label="Меню">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-head">
+        <h1>Админ-панель</h1>
+        <p class="page-head__sub">Обработка предзаказов, управление каталогом и отчётность по продажам.</p>
+      </section>
+      <section class="admin-shell" id="admin-root" aria-live="polite">
+        <p class="account-loading">Проверяем доступ…</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> ФОРМА</span>
+        <span>Администрирование · предзаказ</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 875" role="img" aria-label="Сумка Tote Daily — натуральный канвас">
+  <defs>
+    <radialGradient id="tt-bg" cx="50%" cy="46%" r="65%">
+      <stop offset="0%" stop-color="#f2efe9"/>
+      <stop offset="100%" stop-color="#e0dbd2"/>
+    </radialGradient>
+    <pattern id="tt-canvas" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 4 H8 M4 0 V8" stroke="#8a7f6d" stroke-width="0.6" opacity="0.16"/>
+    </pattern>
+    <linearGradient id="tt-body" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d5ccb8"/>
+      <stop offset="14%" stop-color="#eae3d2"/>
+      <stop offset="50%" stop-color="#f1ebdc"/>
+      <stop offset="86%" stop-color="#e5decb"/>
+      <stop offset="100%" stop-color="#cdc3ae"/>
+    </linearGradient>
+    <linearGradient id="tt-strap" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#cfc5b0"/>
+      <stop offset="50%" stop-color="#ebe4d3"/>
+      <stop offset="100%" stop-color="#cfc5b0"/>
+    </linearGradient>
+    <filter id="tt-shadow" x="-12%" y="-8%" width="124%" height="120%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#141311" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <rect width="700" height="875" fill="url(#tt-bg)"/>
+  <text x="664" y="138" text-anchor="end" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="148" font-weight="700" fill="#0a0a0a" opacity="0.045">08</text>
+  <g stroke="#0a0a0a" stroke-width="1" opacity="0.16">
+    <path d="M34 34h16M42 26v16M650 34h16M658 26v16M34 832h16M42 824v16M650 832h16M658 824v16"/>
+  </g>
+
+  <g filter="url(#tt-shadow)">
+    <!-- Back carry handle (depth layer) -->
+    <path d="M276 318 V208 C276 150 424 150 424 208 V318" fill="none" stroke="#c3b9a4" stroke-width="20" stroke-linecap="round"/>
+    <path d="M276 318 V208 C276 150 424 150 424 208 V318" fill="none" stroke="#181817" stroke-width="2"/>
+
+    <!-- Front heavy webbed carry handle -->
+    <path d="M262 328 V212 C262 142 438 142 438 212 V328" fill="none" stroke="#181817" stroke-width="26" stroke-linecap="round"/>
+    <path d="M262 328 V212 C262 142 438 142 438 212 V328" fill="none" stroke="url(#tt-strap)" stroke-width="21" stroke-linecap="round"/>
+    <path d="M262 328 V212 C262 142 438 142 438 212 V328" fill="none" stroke="#181817" stroke-width="1" stroke-dasharray="4 4" opacity="0.35"/>
+
+    <!-- Tote bag main canvas body -->
+    <path d="M180 318 H520 L534 714 C462 728 238 728 166 714 Z" fill="url(#tt-body)" stroke="#181817" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M180 318 H520 L534 714 C462 728 238 728 166 714 Z" fill="url(#tt-canvas)"/>
+
+    <!-- Top folded hem band -->
+    <path d="M180 318 H520 L521 348 H179 Z" fill="#e2dac8" stroke="#181817" stroke-width="2"/>
+    <path d="M181 342 H519" stroke="#181817" stroke-width="1" stroke-dasharray="4 4" opacity="0.45"/>
+
+    <!-- Reinforced X-box bar-tack strap anchors -->
+    <g fill="#e6dfd0" stroke="#181817" stroke-width="1.8">
+      <rect x="249" y="318" width="26" height="58"/>
+      <path d="M249 348 L275 376 M275 348 L249 376 M249 348 H275" stroke-width="1.2"/>
+      <rect x="425" y="318" width="26" height="58"/>
+      <path d="M425 348 L451 376 M451 348 L425 376 M425 348 H451" stroke-width="1.2"/>
+    </g>
+
+    <!-- Gusseted bottom corner fold shading -->
+    <path d="M166 714 L208 686 H492 L534 714" fill="none" stroke="#181817" stroke-width="1.4" opacity="0.28"/>
+    <path d="M196 364 L184 694 M504 364 L516 694" stroke="#a69c88" stroke-width="4" opacity="0.24"/>
+
+    <!-- Editorial black graphic print panel -->
+    <g transform="translate(350 532)">
+      <rect x="-112" y="-102" width="224" height="204" fill="#141413"/>
+      <rect x="-102" y="-92" width="204" height="184" fill="none" stroke="#f1ebdc" stroke-width="1" opacity="0.28"/>
+      <rect x="-18" y="-76" width="36" height="36" fill="#f1ebdc"/>
+      <text y="-51" text-anchor="middle" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="700" fill="#141413">Ф</text>
+      <text y="6" text-anchor="middle" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="30" font-weight="700" letter-spacing="7" fill="#f1ebdc">ФОРМА</text>
+      <path d="M-74 26 H74" stroke="#f1ebdc" stroke-width="1" opacity="0.45"/>
+      <text y="48" text-anchor="middle" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="600" letter-spacing="4" fill="#f1ebdc" opacity="0.88">TOTE / DAILY</text>
+      <text y="72" text-anchor="middle" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="8.5" letter-spacing="3" fill="#f1ebdc" opacity="0.55">CANVAS 12 OZ · 38 × 42 CM</text>
+    </g>
+  </g>
+
+  <g font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11" letter-spacing="2" fill="#5b5852">
+    <text x="34" y="852">ФОРМА / DROP 01</text>
+    <text x="666" y="852" text-anchor="end">ПРЕДЗАКАЗ</text>
+  </g>
+</svg>

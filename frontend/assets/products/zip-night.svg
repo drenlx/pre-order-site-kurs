@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 875" role="img" aria-label="Зип-худи Night — чёрный">
+  <defs>
+    <radialGradient id="zn-bg" cx="50%" cy="44%" r="65%">
+      <stop offset="0%" stop-color="#f2efe9"/>
+      <stop offset="100%" stop-color="#e0dbd2"/>
+    </radialGradient>
+    <linearGradient id="zn-body" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#141414"/>
+      <stop offset="18%" stop-color="#272726"/>
+      <stop offset="50%" stop-color="#30302e"/>
+      <stop offset="82%" stop-color="#222221"/>
+      <stop offset="100%" stop-color="#121212"/>
+    </linearGradient>
+    <filter id="zn-shadow" x="-12%" y="-8%" width="124%" height="120%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#0d0d0c" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <rect width="700" height="875" fill="url(#zn-bg)"/>
+  <text x="664" y="138" text-anchor="end" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="148" font-weight="700" fill="#0a0a0a" opacity="0.045">09</text>
+  <g stroke="#0a0a0a" stroke-width="1" opacity="0.16">
+    <path d="M34 34h16M42 26v16M650 34h16M658 26v16M34 832h16M42 824v16M650 832h16M658 824v16"/>
+  </g>
+
+  <g filter="url(#zn-shadow)">
+    <!-- Left full sleeve -->
+    <path d="M214 216 L132 276 L78 588 L142 604 L196 382 L218 352 Z" fill="#20201f" stroke="#080808" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M78 588 L142 604 L134 646 L76 631 Z" fill="#181817" stroke="#080808" stroke-width="2.2"/>
+    <!-- Right full sleeve -->
+    <path d="M486 216 L568 276 L622 588 L558 604 L504 382 L482 352 Z" fill="#20201f" stroke="#080808" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M622 588 L558 604 L566 646 L624 631 Z" fill="#181817" stroke="#080808" stroke-width="2.2"/>
+    <!-- Torso -->
+    <path d="M276 196 L214 216 L196 382 L204 686 L496 686 L504 382 L486 216 L424 196 Z" fill="url(#zn-body)" stroke="#080808" stroke-width="2.4" stroke-linejoin="round"/>
+    <!-- Ribbed hem -->
+    <path d="M204 684 L496 684 L492 732 C430 742 270 742 208 732 Z" fill="#191918" stroke="#080808" stroke-width="2.4"/>
+    <!-- Hood -->
+    <path d="M262 214 C244 134 282 94 350 94 C418 94 456 134 438 214 C416 254 378 262 350 256 C322 262 284 254 262 214 Z" fill="#262625" stroke="#080808" stroke-width="2.4"/>
+    <path d="M292 206 C284 148 310 120 350 120 C390 120 416 148 408 206 C394 234 368 242 350 242 C332 242 306 234 292 206 Z" fill="#131312" stroke="#080808" stroke-width="2"/>
+    <!-- Metal full zipper -->
+    <line x1="350" y1="242" x2="350" y2="736" stroke="#b5b2a8" stroke-width="4" stroke-dasharray="3 2"/>
+    <rect x="345" y="256" width="10" height="18" rx="2" fill="#c8c5bc" stroke="#080808" stroke-width="1.2"/>
+    <!-- Split kangaroo pockets -->
+    <path d="M256 528 H338 V644 H238 Z" fill="#242423" stroke="#080808" stroke-width="2"/>
+    <path d="M444 528 H362 V644 H462 Z" fill="#242423" stroke="#080808" stroke-width="2"/>
+    <!-- Minimal chest logo -->
+    <text x="412" y="378" text-anchor="middle" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="4" fill="#f2efe8" opacity="0.88">NIGHT</text>
+  </g>
+
+  <g font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11" letter-spacing="2" fill="#5b5852">
+    <text x="34" y="852">ФОРМА / DROP 01</text>
+    <text x="666" y="852" text-anchor="end">ПРЕДЗАКАЗ</text>
+  </g>
+</svg>

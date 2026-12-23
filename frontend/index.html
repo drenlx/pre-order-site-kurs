@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ФОРМА — предзаказ одежды · Дроп 01</title>
+  <meta name="description" content="ФОРМА — веб-система предзаказа одежды. Дроп 01, весна 2027. Лонгсливы, футболки, худи, куртки и аксессуары по предзаказу.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Дроп 01 / весна 2027</span>
+        <span>Предзаказ открыт</span>
+        <span>Бесплатная доставка от 13 900 ₽</span>
+        <span>ФОРМА / Москва</span>
+        <span>Дроп 01 / весна 2027</span>
+        <span>Предзаказ открыт</span>
+        <span>Бесплатная доставка от 13 900 ₽</span>
+        <span>ФОРМА / Москва</span>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="ФОРМА — на главную">
+        <span class="brand__mark">Ф</span>
+        <span class="brand__name">Форма</span>
+      </a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="index.html#collection" class="is-active">Новое</a>
+        <a href="category-top.html">Верх</a>
+        <a href="category-bottom.html">Низ</a>
+        <a href="category-accessories.html">Аксессуары</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" type="button" data-open-search aria-label="Поиск">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+        </button>
+        <a class="icon-btn cart-btn" href="cart.html" aria-label="Корзина">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.5l2 11h11l2-8H7"/><circle cx="9.5" cy="19" r="1"/><circle cx="17" cy="19" r="1"/></svg>
+          <span class="cart-btn__count" data-cart-count>0</span>
+        </a>
+        <button class="icon-btn menu-btn" type="button" data-open-menu aria-label="Меню">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <h1 class="sr-only">ФОРМА — веб-система предзаказа одежды</h1>
+
+      <section class="hero" aria-label="Новый дроп">
+        <img class="hero__img" src="assets/hero.svg" alt="Кампания Дроп 01: лонгслив Signal на тёмном фоне">
+        <div class="hero__inner">
+          <span class="hero__kicker">Новый дроп / весна 2027</span>
+          <a class="hero__btn" href="#collection">Смотреть</a>
+        </div>
+      </section>
+
+      <div class="tiles" aria-label="Категории">
+        <a class="tile" href="category-top.html">
+          <span class="tile__label">Верх</span>
+          <span class="tile__pic"><img src="assets/products/longsleeve-signal.svg" alt="Верхняя одежда" loading="lazy"></span>
+        </a>
+        <a class="tile" href="category-bottom.html">
+          <span class="tile__label">Низ</span>
+          <span class="tile__pic"><img src="assets/products/pants-cargo.svg" alt="Брюки и шорты" loading="lazy"></span>
+        </a>
+        <a class="tile" href="category-accessories.html">
+          <span class="tile__label">Аксессуары</span>
+          <span class="tile__pic"><img src="assets/products/cap-orbit.svg" alt="Кепки и сумки" loading="lazy"></span>
+        </a>
+        <a class="tile" href="#collection">
+          <span class="tile__label">Все товары</span>
+          <span class="tile__pic"><img src="assets/products/tote-daily.svg" alt="Все товары дропа" loading="lazy"></span>
+        </a>
+      </div>
+
+      <section id="collection" aria-labelledby="collection-title">
+        <div class="section-head">
+          <span id="collection-title">Дроп 01 / весна 2027</span>
+          <a class="section-head__link" href="index.html#collection" data-reset-filter>Сбросить · Всего <span data-product-total>8</span></a>
+        </div>
+
+        <div class="filters-bar">
+          <div class="filter-group">
+            <span class="filter-group__label">Категория:</span>
+            <div class="filters" role="group" aria-label="Фильтр по категории">
+              <button class="chip is-active" type="button" data-filter="all">Все</button>
+              <button class="chip" type="button" data-filter="top">Верх</button>
+              <button class="chip" type="button" data-filter="bottom">Низ</button>
+              <button class="chip" type="button" data-filter="accessory">Аксессуары</button>
+            </div>
+          </div>
+          <div class="filter-group">
+            <span class="filter-group__label">Размер в наличии:</span>
+            <div class="filters" role="group" aria-label="Фильтр по размеру">
+              <button class="chip is-active" type="button" data-size-filter="ALL">Все</button>
+              <button class="chip" type="button" data-size-filter="XS">XS</button>
+              <button class="chip" type="button" data-size-filter="S">S</button>
+              <button class="chip" type="button" data-size-filter="M">M</button>
+              <button class="chip" type="button" data-size-filter="L">L</button>
+              <button class="chip" type="button" data-size-filter="XL">XL</button>
+              <button class="chip" type="button" data-size-filter="ONE SIZE">ONE SIZE</button>
+            </div>
+          </div>
+          <span class="filters-bar__count" data-matched-count></span>
+        </div>
+
+        <div class="grid" id="product-grid"></div>
+        <noscript><p class="page-head__sub">Для отображения каталога включите JavaScript.</p></noscript>
+      </section>
+
+      <section class="story" aria-labelledby="story-title">
+        <div>
+          <span class="story__eyebrow">Предзаказ</span>
+          <h2 class="story__title" id="story-title">Вещи, которые ещё не в продаже</h2>
+          <a class="story__link" href="contacts.html">Задать вопрос →</a>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <span class="step__num">01</span>
+            <h3 class="step__title">Выберите вещь</h3>
+            <p class="step__text">Откройте карточку товара, выберите размер и количество. Доступные размеры отмечены в карточке.</p>
+          </div>
+          <div class="step">
+            <span class="step__num">02</span>
+            <h3 class="step__title">Оформите предзаказ</h3>
+            <p class="step__text">Проверьте корзину и оставьте контакты. Мы свяжемся с вами, чтобы подтвердить заявку.</p>
+          </div>
+          <div class="step">
+            <span class="step__num">03</span>
+            <h3 class="step__title">Заберите заказ</h3>
+            <p class="step__text">После поступления дропа привезём заказ в шоурум или отправим СДЭК. Оплата — при получении.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-brand__mark">Ф</span>
+          <p class="footer-brand__text">Одежда по предзаказу. Небольшие тиражи, плотные материалы и спокойный дизайн. Дроп 01 — весна 2027.</p>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col__title">Каталог</div>
+          <a href="category-top.html">Верх</a>
+          <a href="category-bottom.html">Низ</a>
+          <a href="category-accessories.html">Аксессуары</a>
+          <a href="index.html#collection">Все товары</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col__title">Покупателям</div>
+          <a href="contacts.html#delivery">Доставка</a>
+          <a href="contacts.html#payment">Оплата</a>
+          <a href="contacts.html#return">Возврат</a>
+          <a href="cart.html">Корзина</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col__title">Контакты</div>
+          <a href="tel:+74951204001">+7 (495) 120-40-01</a>
+          <a href="mailto:hello@forma.store">hello@forma.store</a>
+          <a href="contacts.html">Москва, «Флакон»</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> ФОРМА</span>
+        <span>Предзаказ · дроп 01</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/home.js" defer></script>
+</body>
+</html>

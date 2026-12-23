@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 875" role="img" aria-label="Кепка Orbit — чёрный">
+  <defs>
+    <radialGradient id="cp-bg" cx="50%" cy="46%" r="65%">
+      <stop offset="0%" stop-color="#f2efe9"/>
+      <stop offset="100%" stop-color="#e0dbd2"/>
+    </radialGradient>
+    <radialGradient id="cp-crown" cx="44%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#3a3a38"/>
+      <stop offset="52%" stop-color="#222221"/>
+      <stop offset="100%" stop-color="#111110"/>
+    </radialGradient>
+    <linearGradient id="cp-brim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2a2a28"/>
+      <stop offset="45%" stop-color="#181817"/>
+      <stop offset="100%" stop-color="#0b0b0a"/>
+    </linearGradient>
+    <linearGradient id="cp-under" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a0a0a"/>
+      <stop offset="100%" stop-color="#242422"/>
+    </linearGradient>
+    <filter id="cp-shadow" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="22" stdDeviation="18" flood-color="#0e0e0d" flood-opacity="0.26"/>
+    </filter>
+  </defs>
+
+  <rect width="700" height="875" fill="url(#cp-bg)"/>
+  <text x="664" y="138" text-anchor="end" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="148" font-weight="700" fill="#0a0a0a" opacity="0.045">07</text>
+  <g stroke="#0a0a0a" stroke-width="1" opacity="0.16">
+    <path d="M34 34h16M42 26v16M650 34h16M658 26v16M34 832h16M42 824v16M650 832h16M658 824v16"/>
+  </g>
+
+  <g filter="url(#cp-shadow)">
+    <!-- Top fabric squatchee button -->
+    <ellipse cx="350" cy="278" rx="16" ry="8" fill="#1b1b1a" stroke="#080808" stroke-width="2"/>
+
+    <!-- 6-panel structured cap crown -->
+    <path d="M188 492 C188 342 252 278 350 278 C448 278 512 342 512 492 C464 510 236 510 188 492 Z" fill="url(#cp-crown)" stroke="#080808" stroke-width="2.6" stroke-linejoin="round"/>
+
+    <!-- Radial 6-panel seams -->
+    <g fill="none" stroke="#ffffff" stroke-width="1.1" stroke-dasharray="4 4" opacity="0.24">
+      <path d="M350 282 V492"/>
+      <path d="M344 282 C276 318 242 400 232 496"/>
+      <path d="M356 282 C424 318 458 400 468 496"/>
+    </g>
+    <g fill="none" stroke="#060606" stroke-width="1.8" opacity="0.55">
+      <path d="M350 282 V492"/>
+      <path d="M344 282 C276 318 242 400 232 496"/>
+      <path d="M356 282 C424 318 458 400 468 496"/>
+    </g>
+
+    <!-- Embroidered ventilation eyelets -->
+    <g fill="#0c0c0b" stroke="#474744" stroke-width="2">
+      <circle cx="292" cy="348" r="5"/>
+      <circle cx="408" cy="348" r="5"/>
+      <circle cx="228" cy="404" r="4.5"/>
+      <circle cx="472" cy="404" r="4.5"/>
+    </g>
+
+    <!-- Curved visor / brim (top surface) -->
+    <path d="M168 486 C234 456 466 456 532 486 C562 500 572 522 552 542 C502 586 198 586 148 542 C128 522 138 500 168 486 Z" fill="url(#cp-brim)" stroke="#080808" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- Under-brim depth arc -->
+    <path d="M158 538 C222 512 478 512 542 538 C490 578 210 578 158 538 Z" fill="url(#cp-under)" opacity="0.88"/>
+    <!-- Multi-row concentric brim stitching -->
+    <g fill="none" stroke="#ffffff" stroke-width="1" stroke-dasharray="4 4" opacity="0.22">
+      <path d="M172 494 C244 466 456 466 528 494"/>
+      <path d="M162 506 C240 478 460 478 538 506"/>
+      <path d="M156 518 C238 490 462 490 544 518"/>
+      <path d="M154 530 C238 502 462 502 546 530"/>
+    </g>
+
+    <!-- Front raised embroidery: Ф + ORBIT -->
+    <g transform="translate(350 402)">
+      <circle r="34" fill="none" stroke="#f2efe8" stroke-width="1.4" opacity="0.32"/>
+      <text y="12" text-anchor="middle" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="38" font-weight="700" fill="#f5f2eb">Ф</text>
+      <text y="50" text-anchor="middle" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="9.5" font-weight="600" letter-spacing="4.5" fill="#f5f2eb" opacity="0.72">ORBIT · ONE SIZE</text>
+    </g>
+  </g>
+
+  <g font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11" letter-spacing="2" fill="#5b5852">
+    <text x="34" y="852">ФОРМА / DROP 01</text>
+    <text x="666" y="852" text-anchor="end">ПРЕДЗАКАЗ</text>
+  </g>
+</svg>
