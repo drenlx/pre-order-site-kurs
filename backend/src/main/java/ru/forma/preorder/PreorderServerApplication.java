@@ -50,9 +50,9 @@ public class PreorderServerApplication {
         JwtService jwtService = new JwtService(config.jwtSecret(), config.jwtExpirationMs());
 
         AuthService authService = new AuthService(userRepo, passwordService, jwtService);
-        CatalogService catalogService = new CatalogService(categoryRepo, productRepo, productSizeRepo, preorderRepo);
+        CatalogService catalogService = new CatalogService(db, categoryRepo, productRepo, productSizeRepo, preorderRepo);
         PromoCodeService promoCodeService = new PromoCodeService(promoCodeRepo);
-        PreorderService preorderService = new PreorderService(preorderRepo, productRepo, productSizeRepo, userRepo, promoCodeService);
+        PreorderService preorderService = new PreorderService(db, preorderRepo, productRepo, productSizeRepo, userRepo, promoCodeService);
         ReportService reportService = new ReportService(preorderRepo, userRepo, productRepo);
         AdminUserService adminUserService = new AdminUserService(userRepo, preorderRepo);
 

@@ -116,6 +116,8 @@ public final class Dtos {
     }
 
     public record PreorderCreateRequest(Long productId, Integer quantity, String size, String comment, String promoCode) {}
+    public record PreorderBatchItem(Long productId, Integer quantity, String size) {}
+    public record PreorderBatchRequest(List<PreorderBatchItem> items, String comment, String promoCode) {}
     public record PreorderStatusRequest(PreorderStatus status) {}
 
     public record PreorderResponse(

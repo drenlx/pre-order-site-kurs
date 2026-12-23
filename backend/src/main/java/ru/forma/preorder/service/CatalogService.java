@@ -1,5 +1,6 @@
 package ru.forma.preorder.service;
 
+import ru.forma.preorder.config.DatabaseManager;
 import ru.forma.preorder.dto.Dtos;
 import ru.forma.preorder.exception.ApiException;
 import ru.forma.preorder.model.Product;
@@ -18,15 +19,18 @@ import java.util.Locale;
 import java.util.Map;
 
 public class CatalogService {
+    private final DatabaseManager db;
     private final CategoryRepository categoryRepository;
     private final ProductRepository productRepository;
     private final ProductSizeRepository productSizeRepository;
     private final PreorderRepository preorderRepository;
 
-    public CatalogService(CategoryRepository categoryRepository,
+    public CatalogService(DatabaseManager db,
+                          CategoryRepository categoryRepository,
                           ProductRepository productRepository,
                           ProductSizeRepository productSizeRepository,
                           PreorderRepository preorderRepository) {
+        this.db = db;
         this.categoryRepository = categoryRepository;
         this.productRepository = productRepository;
         this.productSizeRepository = productSizeRepository;
@@ -65,66 +69,70 @@ public class CatalogService {
 
     public Dtos.ProductResponse createProduct(Dtos.ProductRequest req) {
         validateProductRequest(req);
-        categoryRepository.findById(req.categoryId())
-                .orElseThrow(() -> ApiException.notFound("Категория с id=" + req.categoryId() + " не найдена"));
+        return db.inTransaction(() -> {
+            categoryRepository.findById(req.categoryId())
+                    .orElseThrow(() -> ApiException.notFound("Категория с id=" + req.categoryId() + " не найдена"));
 
-        Map<String, Integer> sizeMap = extractSizeLimits(req);
-        int totalStock = sizeMap.values().stream().mapToInt(Integer::intValue).sum();
-        String sizeLabels = String.join(", ", sizeMap.keySet());
+            Map<String, Integer> sizeMap = extractSizeLimits(req);
+            int totalStock = sizeMap.values().stream().mapToInt(Integer::intValue).sum();
+            String sizeLabels = String.join(", ", sizeMap.keySet());
 
-        Product saved = productRepository.insert(
-                req.categoryId(),
-                req.name().trim(),
-                trimOrNull(req.description()),
-                req.price(),
-                sizeLabels,
-                trimOrNull(req.color()),
-                totalStock,
-                req.preorderStartDate(),
-                req.preorderEndDate(),
-                req.arrivalDate(),
-                req.status() == null ? ProductStatus.ACTIVE : req.status(),
-                trimOrNull(req.imageUrl())
-        );
+            Product saved = productRepository.insert(
+                    req.categoryId(),
+                    req.name().trim(),
+                    trimOrNull(req.description()),
+                    req.price(),
+                    sizeLabels,
+                    trimOrNull(req.color()),
+                    totalStock,
+                    req.preorderStartDate(),
+                    req.preorderEndDate(),
+                    req.arrivalDate(),
+                    req.status() == null ? ProductStatus.ACTIVE : req.status(),
+                    trimOrNull(req.imageUrl())
+            );
 
-        for (Map.Entry<String, Integer> entry : sizeMap.entrySet()) {
-            productSizeRepository.insert(saved.id(), entry.getKey(), entry.getValue());
-        }
-        return getProduct(saved.id());
+            for (Map.Entry<String, Integer> entry : sizeMap.entrySet()) {
+                productSizeRepository.insert(saved.id(), entry.getKey(), entry.getValue());
+            }
+            return getProduct(saved.id());
+        });
     }
 
     public Dtos.ProductResponse updateProduct(Long id, Dtos.ProductRequest req) {
         validateProductRequest(req);
-        productRepository.findById(id)
-                .orElseThrow(() -> ApiException.notFound("Товар с id=" + id + " не найден"));
-        categoryRepository.findById(req.categoryId())
-                .orElseThrow(() -> ApiException.notFound("Категория с id=" + req.categoryId() + " не найдена"));
+        return db.inTransaction(() -> {
+            productRepository.findById(id)
+                    .orElseThrow(() -> ApiException.notFound("Товар с id=" + id + " не найден"));
+            categoryRepository.findById(req.categoryId())
+                    .orElseThrow(() -> ApiException.notFound("Категория с id=" + req.categoryId() + " не найдена"));
 
-        Map<String, Integer> sizeMap = extractSizeLimits(req);
-        int totalStock = sizeMap.values().stream().mapToInt(Integer::intValue).sum();
-        String sizeLabels = String.join(", ", sizeMap.keySet());
+            Map<String, Integer> sizeMap = extractSizeLimits(req);
+            int totalStock = sizeMap.values().stream().mapToInt(Integer::intValue).sum();
+            String sizeLabels = String.join(", ", sizeMap.keySet());
 
-        productRepository.update(
-                id,
-                req.categoryId(),
-                req.name().trim(),
-                trimOrNull(req.description()),
-                req.price(),
-                sizeLabels,
-                trimOrNull(req.color()),
-                totalStock,
-                req.preorderStartDate(),
-                req.preorderEndDate(),
-                req.arrivalDate(),
-                req.status() == null ? ProductStatus.ACTIVE : req.status(),
-                trimOrNull(req.imageUrl())
-        );
+            productRepository.update(
+                    id,
+                    req.categoryId(),
+                    req.name().trim(),
+                    trimOrNull(req.description()),
+                    req.price(),
+                    sizeLabels,
+                    trimOrNull(req.color()),
+                    totalStock,
+                    req.preorderStartDate(),
+                    req.preorderEndDate(),
+                    req.arrivalDate(),
+                    req.status() == null ? ProductStatus.ACTIVE : req.status(),
+                    trimOrNull(req.imageUrl())
+            );
 
-        productSizeRepository.deleteByProductId(id);
-        for (Map.Entry<String, Integer> entry : sizeMap.entrySet()) {
-            productSizeRepository.insert(id, entry.getKey(), entry.getValue());
-        }
-        return getProduct(id);
+            productSizeRepository.deleteByProductId(id);
+            for (Map.Entry<String, Integer> entry : sizeMap.entrySet()) {
+                productSizeRepository.insert(id, entry.getKey(), entry.getValue());
+            }
+            return getProduct(id);
+        });
     }
 
     public synchronized Dtos.ProductResponse replenishSize(Long productId, Dtos.ReplenishSizeRequest req) {
@@ -134,25 +142,27 @@ public class CatalogService {
         if (req.amount() == null || req.amount() == 0) {
             throw ApiException.badRequest("Укажите ненулевое изменение количества");
         }
-        productRepository.findById(productId)
-                .orElseThrow(() -> ApiException.notFound("Товар с id=" + productId + " не найден"));
+        return db.inTransaction(() -> {
+            productRepository.findById(productId)
+                    .orElseThrow(() -> ApiException.notFound("Товар с id=" + productId + " не найден"));
 
-        String label = req.sizeLabel().trim().toUpperCase(Locale.ROOT);
-        ProductSize existing = productSizeRepository.findByProductIdAndSizeLabelIgnoreCase(productId, label).orElse(null);
-        if (existing == null) {
-            if (req.amount() < 0) {
-                throw ApiException.badRequest("Нельзя создать новый размер с отрицательным количеством");
+            String label = req.sizeLabel().trim().toUpperCase(Locale.ROOT);
+            ProductSize existing = productSizeRepository.findByProductIdAndSizeLabelIgnoreCase(productId, label).orElse(null);
+            if (existing == null) {
+                if (req.amount() < 0) {
+                    throw ApiException.badRequest("Нельзя создать новый размер с отрицательным количеством");
+                }
+                productSizeRepository.insert(productId, label, req.amount());
+            } else {
+                int nextLimit = existing.stockLimit() + req.amount();
+                if (nextLimit < 0) {
+                    throw ApiException.conflict("Итоговый лимит размера «" + label + "» не может быть меньше 0");
+                }
+                productSizeRepository.updateStockLimit(existing.id(), nextLimit);
             }
-            productSizeRepository.insert(productId, label, req.amount());
-        } else {
-            int nextLimit = existing.stockLimit() + req.amount();
-            if (nextLimit < 0) {
-                throw ApiException.conflict("Итоговый лимит размера «" + label + "» не может быть меньше 0");
-            }
-            productSizeRepository.updateStockLimit(existing.id(), nextLimit);
-        }
-        productSizeRepository.syncProductSummary(productId);
-        return getProduct(productId);
+            productSizeRepository.syncProductSummary(productId);
+            return getProduct(productId);
+        });
     }
 
     public void deleteProduct(Long id) {

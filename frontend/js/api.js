@@ -148,6 +148,9 @@
     createPreorder: function (payload) {
       return request("/api/preorders", { method: "POST", body: payload });
     },
+    createPreorderBatch: function (payload) {
+      return request("/api/preorders/batch", { method: "POST", body: payload });
+    },
     cancelPreorder: function (id) {
       return request("/api/preorders/" + encodeURIComponent(id) + "/cancel", { method: "PATCH" });
     },

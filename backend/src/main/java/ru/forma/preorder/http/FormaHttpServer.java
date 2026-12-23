@@ -144,6 +144,12 @@ public class FormaHttpServer implements AutoCloseable {
                 sendJson(ex, 201, preorderService.createPreorder(user.id(), req));
                 return;
             }
+            if ("POST".equals(method) && "/api/preorders/batch".equals(path)) {
+                AuthPrincipal user = requireAuth(ex);
+                Dtos.PreorderBatchRequest req = readJson(ex, Dtos.PreorderBatchRequest.class);
+                sendJson(ex, 201, preorderService.createBatchPreorders(user.id(), req));
+                return;
+            }
             if ("PATCH".equals(method) && path.startsWith("/api/preorders/") && path.endsWith("/cancel")) {
                 AuthPrincipal user = requireAuth(ex);
                 Long id = parseMiddleId(path, "/api/preorders/", "/cancel");

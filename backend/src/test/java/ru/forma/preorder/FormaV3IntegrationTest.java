@@ -354,4 +354,64 @@ class FormaV3IntegrationTest {
             }
         }
     }
+
+    @Test
+    @DisplayName("15. Пакетное оформление корзины с пороговым и фиксированным промокодом (High #1, #2)")
+    void batchPreorderAppliesPromoOnceAndRollsBackOnError() throws Exception {
+        String token = login("client@forma.store", "client12345");
+        String admin = login("admin@forma.store", "admin12345");
+
+        // 1) Two items of 3990 each (total 7980 >= 7000) qualify for DROP20 (-20% = 1596) and increment used_count ONCE
+        Map<String, Object> dropBatch = Map.of(
+                "items", List.of(
+                        Map.of("productId", 2, "size", "S", "quantity", 1),
+                        Map.of("productId", 2, "size", "M", "quantity", 1)
+                ),
+                "comment", "Пакетный заказ DROP20",
+                "promoCode", "DROP20"
+        );
+        HttpResponse<String> resDrop = req("POST", "/api/preorders/batch", dropBatch, token);
+        assertEquals(201, resDrop.statusCode(), resDrop.body());
+        JsonNode ordersDrop = JsonMapper.INSTANCE.readTree(resDrop.body());
+        assertEquals(2, ordersDrop.size());
+        BigDecimal totalDisc = ordersDrop.get(0).get("discountAmount").decimalValue()
+                .add(ordersDrop.get(1).get("discountAmount").decimalValue());
+        assertEquals(0, new BigDecimal("1596.00").compareTo(totalDisc));
+
+        // 2) Fixed promo WELCOME500 (-500) on 2 different items splits 500 ₽ across items (NOT 500 per item!)
+        Map<String, Object> fixedBatch = Map.of(
+                "items", List.of(
+                        Map.of("productId", 7, "size", "ONE SIZE", "quantity", 1),
+                        Map.of("productId", 8, "size", "ONE SIZE", "quantity", 1)
+                ),
+                "comment", "Пакетный заказ WELCOME500",
+                "promoCode", "WELCOME500"
+        );
+        HttpResponse<String> resFixed = req("POST", "/api/preorders/batch", fixedBatch, token);
+        assertEquals(201, resFixed.statusCode(), resFixed.body());
+        JsonNode ordersFixed = JsonMapper.INSTANCE.readTree(resFixed.body());
+        BigDecimal fixedDiscSum = ordersFixed.get(0).get("discountAmount").decimalValue()
+                .add(ordersFixed.get(1).get("discountAmount").decimalValue());
+        assertEquals(0, new BigDecimal("500.00").compareTo(fixedDiscSum));
+
+        // Verify used_count incremented by exactly 1 for DROP20 and 1 for WELCOME500
+        JsonNode promos = JsonMapper.INSTANCE.readTree(req("GET", "/api/admin/promocodes", null, admin).body());
+        for (JsonNode pc : promos) {
+            if ("DROP20".equals(pc.get("code").asText())) assertEquals(1, pc.get("usedCount").asInt());
+            if ("WELCOME500".equals(pc.get("code").asText())) assertEquals(1, pc.get("usedCount").asInt());
+        }
+
+        // 3) Failing second item (insufficient stock) rolls back entire transaction (first item NOT created, used_count unchanged)
+        int countBefore = JsonMapper.INSTANCE.readTree(req("GET", "/api/preorders/my", null, token).body()).size();
+        Map<String, Object> failingBatch = Map.of(
+                "items", List.of(
+                        Map.of("productId", 6, "size", "S", "quantity", 1),
+                        Map.of("productId", 4, "size", "XL", "quantity", 10)
+                ),
+                "promoCode", "DROP20"
+        );
+        assertEquals(409, req("POST", "/api/preorders/batch", failingBatch, token).statusCode());
+        int countAfter = JsonMapper.INSTANCE.readTree(req("GET", "/api/preorders/my", null, token).body()).size();
+        assertEquals(countBefore, countAfter, "Транзакция должна полностью откатиться при ошибке второй позиции");
+    }
 }

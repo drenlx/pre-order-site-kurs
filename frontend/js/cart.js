@@ -228,56 +228,44 @@
       submit.disabled = true;
 
       var comment = modal.querySelector("#checkout-comment").value.trim();
-      var created = [];
-      var failure = null;
-      var queue = currentItems.slice();
+      var snapshot = currentItems.slice();
+      var payload = {
+        items: snapshot.map(function (item) {
+          return {
+            productId: item.product.id,
+            quantity: item.qty,
+            size: item.size
+          };
+        }),
+        comment: comment,
+        promoCode: appliedPromo ? appliedPromo.code : null
+      };
 
-      function next() {
-        if (!queue.length || failure) {
-          finish(created, failure);
-          return;
-        }
-        var item = queue.shift();
-        F.api.createPreorder({
-          productId: item.product.id,
-          quantity: item.qty,
-          size: item.size,
-          comment: comment,
-          promoCode: appliedPromo ? appliedPromo.code : null
-        }).then(function (order) {
-          created.push({ item: item, order: order });
-          next();
-        }).catch(function (error) {
-          failure = { item: item, error: error };
-          next();
+      F.api.createPreorderBatch(payload)
+        .then(function (orders) {
+          var created = (orders || []).map(function (order, idx) {
+            return { item: snapshot[idx] || snapshot[0], order: order };
+          });
+          appliedPromo = null;
+          promoInputValue = "";
+          promoFeedback = null;
+          currentItems = [];
+          F.saveCart([]);
+          if (F.ensureCatalog) {
+            F.ensureCatalog(true).catch(function () {});
+          }
+          close();
+          render();
+          showResult(created, null);
+        })
+        .catch(function (error) {
+          close();
+          render();
+          showResult([], {
+            item: { product: { name: "Корзина" }, size: snapshot.length + " поз." },
+            error: error
+          });
         });
-      }
-
-      next();
-
-      function finish(createdItems, errorItem) {
-        var createdKeys = createdItems.map(function (entry) {
-          return String(entry.item.product.id) + "|" + entry.item.size;
-        });
-
-        loadItems();
-        currentItems = currentItems.filter(function (item) {
-          return createdKeys.indexOf(String(item.product.id) + "|" + item.size) === -1;
-        });
-        F.saveCart(cartPayload());
-        if (F.ensureCatalog) {
-          F.ensureCatalog(true).catch(function () {});
-        }
-
-        close();
-        render();
-
-        if (errorItem) {
-          showResult(createdItems, errorItem);
-        } else {
-          showResult(createdItems, null);
-        }
-      }
     });
   }
 

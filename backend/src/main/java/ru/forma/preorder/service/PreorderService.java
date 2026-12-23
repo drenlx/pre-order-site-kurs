@@ -1,5 +1,6 @@
 package ru.forma.preorder.service;
 
+import ru.forma.preorder.config.DatabaseManager;
 import ru.forma.preorder.dto.Dtos;
 import ru.forma.preorder.exception.ApiException;
 import ru.forma.preorder.model.Preorder;
@@ -13,22 +14,30 @@ import ru.forma.preorder.repository.ProductSizeRepository;
 import ru.forma.preorder.repository.UserRepository;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 public class PreorderService {
+    private final DatabaseManager db;
     private final PreorderRepository preorderRepository;
     private final ProductRepository productRepository;
     private final ProductSizeRepository productSizeRepository;
     private final UserRepository userRepository;
     private final PromoCodeService promoCodeService;
 
-    public PreorderService(PreorderRepository preorderRepository,
+    public PreorderService(DatabaseManager db,
+                           PreorderRepository preorderRepository,
                            ProductRepository productRepository,
                            ProductSizeRepository productSizeRepository,
                            UserRepository userRepository,
                            PromoCodeService promoCodeService) {
+        this.db = db;
         this.preorderRepository = preorderRepository;
         this.productRepository = productRepository;
         this.productSizeRepository = productSizeRepository;
@@ -43,26 +52,97 @@ public class PreorderService {
             throw ApiException.badRequest("Количество должно быть от 1 до 20");
         }
 
-        userRepository.findById(userId)
-                .orElseThrow(() -> ApiException.notFound("Пользователь не найден"));
-        Product product = productRepository.findById(req.productId())
-                .orElseThrow(() -> ApiException.notFound("Товар с id=" + req.productId() + " не найден"));
+        return db.inTransaction(() -> {
+            userRepository.findById(userId)
+                    .orElseThrow(() -> ApiException.notFound("Пользователь не найден"));
+            Product product = productRepository.findById(req.productId())
+                    .orElseThrow(() -> ApiException.notFound("Товар с id=" + req.productId() + " не найден"));
 
-        String sizeLabel = (req.size() == null || req.size().isBlank())
-                ? "ONE SIZE"
-                : req.size().trim().toUpperCase(Locale.ROOT);
+            String sizeLabel = normalizeSize(req.size());
+            validateAvailability(product, sizeLabel, req.quantity());
 
-        validateAvailability(product, sizeLabel, req.quantity());
+            BigDecimal baseAmount = product.price().multiply(BigDecimal.valueOf(req.quantity()));
+            PromoCodeService.AppliedPromo promo = promoCodeService.applyToOrder(req.promoCode(), baseAmount);
 
-        BigDecimal baseAmount = product.price().multiply(BigDecimal.valueOf(req.quantity()));
-        PromoCodeService.AppliedPromo promo = promoCodeService.applyToOrder(req.promoCode(), baseAmount);
+            String fullComment = buildComment(sizeLabel, req.comment());
+            Preorder created = preorderRepository.insert(
+                    userId, product.id(), sizeLabel, req.quantity(), PreorderStatus.NEW,
+                    fullComment, promo.code(), promo.discountAmount(), promo.finalPrice(), null
+            );
+            return Dtos.PreorderResponse.from(created);
+        });
+    }
 
-        String fullComment = buildComment(sizeLabel, req.comment());
-        Preorder created = preorderRepository.insert(
-                userId, product.id(), sizeLabel, req.quantity(), PreorderStatus.NEW,
-                fullComment, promo.code(), promo.discountAmount(), promo.finalPrice(), null
-        );
-        return Dtos.PreorderResponse.from(created);
+    public synchronized List<Dtos.PreorderResponse> createBatchPreorders(Long userId, Dtos.PreorderBatchRequest req) {
+        if (req == null || req.items() == null || req.items().isEmpty()) {
+            throw ApiException.badRequest("Корзина пуста");
+        }
+        if (req.items().size() > 50) {
+            throw ApiException.badRequest("Слишком много позиций в одном заказе");
+        }
+
+        return db.inTransaction(() -> {
+            userRepository.findById(userId)
+                    .orElseThrow(() -> ApiException.notFound("Пользователь не найден"));
+
+            record ResolvedItem(Product product, String sizeLabel, int quantity, BigDecimal baseAmount) {}
+            List<ResolvedItem> resolved = new ArrayList<>();
+            Map<String, Integer> requestedPerKey = new HashMap<>();
+            BigDecimal totalBase = BigDecimal.ZERO;
+
+            for (Dtos.PreorderBatchItem item : req.items()) {
+                if (item == null || item.productId() == null) {
+                    throw ApiException.badRequest("Не указан товар в позиции корзины");
+                }
+                if (item.quantity() == null || item.quantity() < 1 || item.quantity() > 20) {
+                    throw ApiException.badRequest("Количество по каждой позиции должно быть от 1 до 20");
+                }
+                Product product = productRepository.findById(item.productId())
+                        .orElseThrow(() -> ApiException.notFound("Товар с id=" + item.productId() + " не найден"));
+                String sizeLabel = normalizeSize(item.size());
+
+                String key = product.id() + "::" + sizeLabel;
+                int cumulativeQty = requestedPerKey.getOrDefault(key, 0) + item.quantity();
+                validateAvailability(product, sizeLabel, cumulativeQty);
+                requestedPerKey.put(key, cumulativeQty);
+
+                BigDecimal base = product.price().multiply(BigDecimal.valueOf(item.quantity()));
+                totalBase = totalBase.add(base);
+                resolved.add(new ResolvedItem(product, sizeLabel, item.quantity(), base));
+            }
+
+            // Apply promo code ONCE against the combined cart total
+            PromoCodeService.AppliedPromo promo = promoCodeService.applyToOrder(req.promoCode(), totalBase);
+            BigDecimal totalDiscount = promo.discountAmount();
+            BigDecimal remainingDiscount = totalDiscount;
+            LocalDateTime batchTimestamp = LocalDateTime.now();
+
+            List<Dtos.PreorderResponse> responses = new ArrayList<>();
+            for (int i = 0; i < resolved.size(); i++) {
+                ResolvedItem item = resolved.get(i);
+                BigDecimal itemDiscount;
+                if (totalDiscount.compareTo(BigDecimal.ZERO) <= 0 || totalBase.compareTo(BigDecimal.ZERO) <= 0) {
+                    itemDiscount = BigDecimal.ZERO;
+                } else if (i == resolved.size() - 1) {
+                    itemDiscount = remainingDiscount.min(item.baseAmount()).max(BigDecimal.ZERO);
+                } else {
+                    itemDiscount = totalDiscount.multiply(item.baseAmount())
+                            .divide(totalBase, 2, RoundingMode.HALF_UP)
+                            .min(remainingDiscount)
+                            .min(item.baseAmount());
+                }
+                remainingDiscount = remainingDiscount.subtract(itemDiscount);
+                BigDecimal itemFinal = item.baseAmount().subtract(itemDiscount).max(BigDecimal.ZERO);
+
+                String fullComment = buildComment(item.sizeLabel(), req.comment());
+                Preorder created = preorderRepository.insert(
+                        userId, item.product().id(), item.sizeLabel(), item.quantity(), PreorderStatus.NEW,
+                        fullComment, promo.code(), itemDiscount, itemFinal, batchTimestamp
+                );
+                responses.add(Dtos.PreorderResponse.from(created));
+            }
+            return responses;
+        });
     }
 
     public List<Dtos.PreorderResponse> getMyPreorders(Long userId) {
@@ -100,6 +180,10 @@ public class PreorderService {
         }
         Preorder updated = preorderRepository.updateStatus(preorderId, nextStatus);
         return Dtos.PreorderResponse.from(updated);
+    }
+
+    private String normalizeSize(String size) {
+        return (size == null || size.isBlank()) ? "ONE SIZE" : size.trim().toUpperCase(Locale.ROOT);
     }
 
     private void validateAvailability(Product product, String sizeLabel, int quantity) {
