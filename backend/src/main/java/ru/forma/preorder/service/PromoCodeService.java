@@ -4,6 +4,7 @@ import ru.forma.preorder.dto.Dtos;
 import ru.forma.preorder.exception.ApiException;
 import ru.forma.preorder.model.PromoCode;
 import ru.forma.preorder.model.enums.DiscountType;
+import ru.forma.preorder.repository.PreorderRepository;
 import ru.forma.preorder.repository.PromoCodeRepository;
 
 import java.math.BigDecimal;
@@ -15,9 +16,11 @@ import java.util.Map;
 
 public class PromoCodeService {
     private final PromoCodeRepository promoCodeRepository;
+    private final PreorderRepository preorderRepository;
 
-    public PromoCodeService(PromoCodeRepository promoCodeRepository) {
+    public PromoCodeService(PromoCodeRepository promoCodeRepository, PreorderRepository preorderRepository) {
         this.promoCodeRepository = promoCodeRepository;
+        this.preorderRepository = preorderRepository;
     }
 
     public List<Dtos.PromoCodeResponse> getAll() {
@@ -69,9 +72,18 @@ public class PromoCodeService {
     }
 
     public void delete(Long id) {
-        promoCodeRepository.findById(id)
+        PromoCode existing = promoCodeRepository.findById(id)
                 .orElseThrow(() -> ApiException.notFound("Промокод #" + id + " не найден"));
+        if (existing.usedCount() > 0 || preorderRepository.existsByPromoCodeIgnoreCase(existing.code())) {
+            throw ApiException.conflict("Невозможно удалить промокод «" + existing.code()
+                    + "», так как он уже использовался в предзаказах. Отключите его вместо удаления.");
+        }
         promoCodeRepository.deleteById(id);
+    }
+
+    public void refundUsage(String code) {
+        if (code == null || code.isBlank()) return;
+        promoCodeRepository.decrementUsedCountByCode(code.trim().toUpperCase());
     }
 
     public Dtos.PromoValidateResponse validateForPreview(Dtos.PromoValidateRequest req) {

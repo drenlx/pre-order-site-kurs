@@ -117,6 +117,16 @@ public class PromoCodeRepository {
         }
     }
 
+    public void decrementUsedCountByCode(String code) {
+        String sql = "UPDATE promo_codes SET used_count = CASE WHEN used_count > 0 THEN used_count - 1 ELSE 0 END WHERE UPPER(code) = UPPER(?)";
+        try (Connection c = db.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, code);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     public PromoCode updateActive(Long id, boolean active) {
         try (Connection c = db.getConnection();
              PreparedStatement ps = c.prepareStatement("UPDATE promo_codes SET active = ? WHERE id = ?")) {

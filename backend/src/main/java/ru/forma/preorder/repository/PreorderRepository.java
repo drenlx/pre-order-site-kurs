@@ -56,6 +56,34 @@ public class PreorderRepository {
         }
     }
 
+    public boolean existsByPromoCodeIgnoreCase(String promoCode) {
+        try (Connection c = db.getConnection();
+             PreparedStatement ps = c.prepareStatement("SELECT 1 FROM preorders WHERE UPPER(promo_code) = UPPER(?) LIMIT 1")) {
+            ps.setString(1, promoCode);
+            try (ResultSet rs = ps.executeQuery()) { return rs.next(); }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public boolean existsOtherActiveInSameBatch(Long excludeId, Long userId, String promoCode, LocalDateTime createdAt) {
+        String sql = """
+                SELECT 1 FROM preorders
+                WHERE id <> ? AND user_id = ? AND UPPER(promo_code) = UPPER(?)
+                  AND created_at = ? AND status <> 'CANCELLED'
+                LIMIT 1
+                """;
+        try (Connection c = db.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setLong(1, excludeId);
+            ps.setLong(2, userId);
+            ps.setString(3, promoCode);
+            ps.setTimestamp(4, Timestamp.valueOf(createdAt));
+            try (ResultSet rs = ps.executeQuery()) { return rs.next(); }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     public Optional<Preorder> findById(Long id) {
         try (Connection c = db.getConnection();
              PreparedStatement ps = c.prepareStatement(SELECT_BASE + " WHERE pr.id = ?")) {

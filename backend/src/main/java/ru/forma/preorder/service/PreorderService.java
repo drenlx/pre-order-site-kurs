@@ -151,17 +151,20 @@ public class PreorderService {
                 .toList();
     }
 
-    public Dtos.PreorderResponse cancelMyPreorder(Long userId, Long preorderId) {
-        Preorder preorder = preorderRepository.findById(preorderId)
-                .orElseThrow(() -> ApiException.notFound("Предзаказ #" + preorderId + " не найден"));
-        if (!preorder.userId().equals(userId)) {
-            throw ApiException.forbidden("Нельзя отменить чужой предзаказ");
-        }
-        if (preorder.status() != PreorderStatus.NEW) {
-            throw ApiException.conflict("Отменить можно только предзаказ в статусе «Новый»");
-        }
-        Preorder updated = preorderRepository.updateStatus(preorderId, PreorderStatus.CANCELLED);
-        return Dtos.PreorderResponse.from(updated);
+    public synchronized Dtos.PreorderResponse cancelMyPreorder(Long userId, Long preorderId) {
+        return db.inTransaction(() -> {
+            Preorder preorder = preorderRepository.findById(preorderId)
+                    .orElseThrow(() -> ApiException.notFound("Предзаказ #" + preorderId + " не найден"));
+            if (!preorder.userId().equals(userId)) {
+                throw ApiException.forbidden("Нельзя отменить чужой предзаказ");
+            }
+            if (preorder.status() != PreorderStatus.NEW) {
+                throw ApiException.conflict("Отменить можно только предзаказ в статусе «Новый»");
+            }
+            Preorder updated = preorderRepository.updateStatus(preorderId, PreorderStatus.CANCELLED);
+            refundPromoIfLastInBatch(preorder);
+            return Dtos.PreorderResponse.from(updated);
+        });
     }
 
     public List<Dtos.PreorderResponse> getAllPreorders(PreorderStatus status) {
@@ -170,16 +173,31 @@ public class PreorderService {
                 .toList();
     }
 
-    public Dtos.PreorderResponse updateStatus(Long preorderId, PreorderStatus nextStatus) {
+    public synchronized Dtos.PreorderResponse updateStatus(Long preorderId, PreorderStatus nextStatus) {
         if (nextStatus == null) throw ApiException.badRequest("Не указан новый статус");
-        Preorder preorder = preorderRepository.findById(preorderId)
-                .orElseThrow(() -> ApiException.notFound("Предзаказ #" + preorderId + " не найден"));
-        if (!preorder.status().canTransitionTo(nextStatus)) {
-            throw ApiException.conflict("Недопустимый переход статуса: "
-                    + preorder.status().getLabel() + " -> " + nextStatus.getLabel());
+        return db.inTransaction(() -> {
+            Preorder preorder = preorderRepository.findById(preorderId)
+                    .orElseThrow(() -> ApiException.notFound("Предзаказ #" + preorderId + " не найден"));
+            if (!preorder.status().canTransitionTo(nextStatus)) {
+                throw ApiException.conflict("Недопустимый переход статуса: "
+                        + preorder.status().getLabel() + " -> " + nextStatus.getLabel());
+            }
+            Preorder updated = preorderRepository.updateStatus(preorderId, nextStatus);
+            if (nextStatus == PreorderStatus.CANCELLED) {
+                refundPromoIfLastInBatch(preorder);
+            }
+            return Dtos.PreorderResponse.from(updated);
+        });
+    }
+
+    private void refundPromoIfLastInBatch(Preorder cancelledOrder) {
+        if (cancelledOrder.promoCode() == null || cancelledOrder.promoCode().isBlank()) return;
+        boolean siblingsRemain = preorderRepository.existsOtherActiveInSameBatch(
+                cancelledOrder.id(), cancelledOrder.userId(), cancelledOrder.promoCode(), cancelledOrder.createdAt()
+        );
+        if (!siblingsRemain) {
+            promoCodeService.refundUsage(cancelledOrder.promoCode());
         }
-        Preorder updated = preorderRepository.updateStatus(preorderId, nextStatus);
-        return Dtos.PreorderResponse.from(updated);
     }
 
     private String normalizeSize(String size) {

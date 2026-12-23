@@ -414,4 +414,63 @@ class FormaV3IntegrationTest {
         int countAfter = JsonMapper.INSTANCE.readTree(req("GET", "/api/preorders/my", null, token).body()).size();
         assertEquals(countBefore, countAfter, "Транзакция должна полностью откатиться при ошибке второй позиции");
     }
+
+    @Test
+    @DisplayName("16. Отмена предзаказа возвращает used_count промокода (включая пакетные заказы, Medium #7)")
+    void cancelOrderRefundsPromoCodeUsage() throws Exception {
+        String admin = login("admin@forma.store", "admin12345");
+        String clientToken = login("client@forma.store", "client12345");
+
+        // Create single-use promo code
+        req("POST", "/api/admin/promocodes", Map.of(
+                "code", "SINGLE1", "discountType", "FIXED", "discountValue", 400, "maxUses", 1
+        ), admin);
+
+        // Place order with SINGLE1 -> exhausted (cannot be used again)
+        long orderId = JsonMapper.INSTANCE.readTree(
+                req("POST", "/api/preorders", Map.of("productId", 2, "size", "M", "quantity", 1, "promoCode", "SINGLE1"), clientToken).body()
+        ).get("id").asLong();
+        assertEquals(409, req("POST", "/api/promocodes/validate", Map.of("code", "SINGLE1", "orderAmount", 3990), null).statusCode());
+
+        // Cancel order -> SINGLE1 usage refunded and works again!
+        assertEquals(200, req("PATCH", "/api/preorders/" + orderId + "/cancel", null, clientToken).statusCode());
+        assertEquals(200, req("POST", "/api/promocodes/validate", Map.of("code", "SINGLE1", "orderAmount", 3990), null).statusCode());
+
+        // Batch order with 2 items using SINGLE1: cancelling only 1 item must NOT refund yet; cancelling both DOES refund
+        JsonNode batch = JsonMapper.INSTANCE.readTree(
+                req("POST", "/api/preorders/batch", Map.of(
+                        "items", List.of(
+                                Map.of("productId", 2, "size", "S", "quantity", 1),
+                                Map.of("productId", 2, "size", "L", "quantity", 1)
+                        ),
+                        "promoCode", "SINGLE1"
+                ), clientToken).body()
+        );
+        long id1 = batch.get(0).get("id").asLong();
+        long id2 = batch.get(1).get("id").asLong();
+
+        assertEquals(200, req("PATCH", "/api/preorders/" + id1 + "/cancel", null, clientToken).statusCode());
+        assertEquals(409, req("POST", "/api/promocodes/validate", Map.of("code", "SINGLE1", "orderAmount", 3990), null).statusCode());
+
+        assertEquals(200, req("PATCH", "/api/preorders/" + id2 + "/cancel", null, clientToken).statusCode());
+        assertEquals(200, req("POST", "/api/promocodes/validate", Map.of("code", "SINGLE1", "orderAmount", 3990), null).statusCode());
+    }
+
+    @Test
+    @DisplayName("17. Запрет удаления промокода, уже использованного в предзаказах (409 Conflict, Medium #7)")
+    void usedPromoCodeCannotBeDeleted() throws Exception {
+        String admin = login("admin@forma.store", "admin12345");
+
+        // FORMA10 (id=1) is already used in seeded preorder #1 -> DELETE must return 409
+        HttpResponse<String> delUsed = req("DELETE", "/api/admin/promocodes/1", null, admin);
+        assertEquals(409, delUsed.statusCode(), delUsed.body());
+
+        // Unused promo code can still be deleted (204)
+        long freshId = JsonMapper.INSTANCE.readTree(
+                req("POST", "/api/admin/promocodes", Map.of(
+                        "code", "UNUSED10", "discountType", "PERCENT", "discountValue", 10
+                ), admin).body()
+        ).get("id").asLong();
+        assertEquals(204, req("DELETE", "/api/admin/promocodes/" + freshId, null, admin).statusCode());
+    }
 }

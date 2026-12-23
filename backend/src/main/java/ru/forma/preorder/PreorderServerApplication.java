@@ -51,7 +51,7 @@ public class PreorderServerApplication {
 
         AuthService authService = new AuthService(userRepo, passwordService, jwtService);
         CatalogService catalogService = new CatalogService(db, categoryRepo, productRepo, productSizeRepo, preorderRepo);
-        PromoCodeService promoCodeService = new PromoCodeService(promoCodeRepo);
+        PromoCodeService promoCodeService = new PromoCodeService(promoCodeRepo, preorderRepo);
         PreorderService preorderService = new PreorderService(db, preorderRepo, productRepo, productSizeRepo, userRepo, promoCodeService);
         ReportService reportService = new ReportService(preorderRepo, userRepo, productRepo);
         AdminUserService adminUserService = new AdminUserService(userRepo, preorderRepo);
