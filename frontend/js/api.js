@@ -184,6 +184,12 @@
     deleteProduct: function (id) {
       return request("/api/admin/products/" + encodeURIComponent(id), { method: "DELETE" });
     },
+    uploadImage: function (filename, dataUrl) {
+      return request("/api/admin/uploads", {
+        method: "POST",
+        body: { filename: filename, dataUrl: dataUrl }
+      });
+    },
     validatePromoCode: function (code, orderAmount) {
       return request("/api/promocodes/validate", {
         method: "POST",

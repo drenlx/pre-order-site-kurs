@@ -32,9 +32,11 @@ import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeParseException;
+import java.util.Base64;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -226,6 +228,11 @@ public class FormaHttpServer implements AutoCloseable {
                     ex.close();
                     return;
                 }
+                if ("POST".equals(method) && "/api/admin/uploads".equals(path)) {
+                    Dtos.ImageUploadRequest req = readJson(ex, Dtos.ImageUploadRequest.class);
+                    sendJson(ex, 201, handleImageUpload(req));
+                    return;
+                }
             }
 
             throw ApiException.notFound("Маршрут не найден: " + method + " " + path);
@@ -353,6 +360,50 @@ public class FormaHttpServer implements AutoCloseable {
         try { return Enum.valueOf(type, value.trim().toUpperCase()); } catch (IllegalArgumentException e) { throw ApiException.badRequest("Некорректный параметр (" + label + "): " + value); }
     }
 
+    private Dtos.ImageUploadResponse handleImageUpload(Dtos.ImageUploadRequest req) throws IOException {
+        if (req == null || req.dataUrl() == null || req.dataUrl().isBlank()) {
+            throw ApiException.badRequest("Файл изображения не передан");
+        }
+        String dataUrl = req.dataUrl().trim();
+        if (!dataUrl.startsWith("data:") || !dataUrl.contains(";base64,")) {
+            throw ApiException.badRequest("Некорректный формат изображения (ожидается base64 data URL)");
+        }
+        int commaIdx = dataUrl.indexOf(";base64,");
+        String mime = dataUrl.substring(5, commaIdx).toLowerCase();
+        String ext = switch (mime) {
+            case "image/png" -> ".png";
+            case "image/jpeg", "image/jpg" -> ".jpg";
+            case "image/webp" -> ".webp";
+            case "image/gif" -> ".gif";
+            case "image/svg+xml" -> ".svg";
+            default -> throw ApiException.badRequest("Неподдерживаемый формат файла: " + mime + ". Разрешены PNG, JPG, WEBP, GIF, SVG.");
+        };
+
+        byte[] bytes;
+        try {
+            bytes = Base64.getDecoder().decode(dataUrl.substring(commaIdx + 8));
+        } catch (IllegalArgumentException e) {
+            throw ApiException.badRequest("Повреждённые данные base64 изображения");
+        }
+        if (bytes.length == 0) {
+            throw ApiException.badRequest("Пустой файл изображения");
+        }
+        if (bytes.length > 5 * 1024 * 1024) {
+            throw ApiException.badRequest("Файл слишком большой (максимум 5 МБ)");
+        }
+
+        Path uploadsDir = frontendDir.resolve("assets").resolve("uploads").normalize();
+        if (!uploadsDir.startsWith(frontendDir)) {
+            throw ApiException.forbidden("Недопустимый каталог загрузки");
+        }
+        Files.createDirectories(uploadsDir);
+
+        String safeName = "prod-" + System.currentTimeMillis() + "-" + UUID.randomUUID().toString().substring(0, 8) + ext;
+        Path target = uploadsDir.resolve(safeName).normalize();
+        Files.write(target, bytes);
+        return new Dtos.ImageUploadResponse("assets/uploads/" + safeName, safeName, bytes.length);
+    }
+
     private String contentType(String filename) {
         String f = filename.toLowerCase();
         if (f.endsWith(".html")) return "text/html; charset=utf-8";
@@ -361,6 +412,8 @@ public class FormaHttpServer implements AutoCloseable {
         if (f.endsWith(".svg")) return "image/svg+xml";
         if (f.endsWith(".png")) return "image/png";
         if (f.endsWith(".jpg") || f.endsWith(".jpeg")) return "image/jpeg";
+        if (f.endsWith(".webp")) return "image/webp";
+        if (f.endsWith(".gif")) return "image/gif";
         if (f.endsWith(".json")) return "application/json; charset=utf-8";
         if (f.endsWith(".ico")) return "image/x-icon";
         return "application/octet-stream";

@@ -473,4 +473,75 @@ class FormaV3IntegrationTest {
         ).get("id").asLong();
         assertEquals(204, req("DELETE", "/api/admin/promocodes/" + freshId, null, admin).statusCode());
     }
+
+    @Test
+    @DisplayName("18. Создание товара с размерами через пробел, с явными остатками S:3 и валидация длин (400 вместо 500)")
+    void createProductFlexibleSizesAndValidation() throws Exception {
+        String admin = login("admin@forma.store", "admin12345");
+
+        // Space-separated sizes + ONE SIZE
+        HttpResponse<String> spaceRes = req("POST", "/api/admin/products", Map.of(
+                "name", "Свитшот Space", "categoryId", 1, "price", 6900,
+                "size", "XS S M L XL", "stockLimit", 10, "status", "ACTIVE"
+        ), admin);
+        assertEquals(201, spaceRes.statusCode(), spaceRes.body());
+        JsonNode p1 = JsonMapper.INSTANCE.readTree(spaceRes.body());
+        assertEquals(5, p1.get("sizes").size());
+        assertEquals(10, p1.get("stockLimit").asInt());
+
+        // Explicit per-size counts syntax S:3, M:5, L:2
+        HttpResponse<String> kvRes = req("POST", "/api/admin/products", Map.of(
+                "name", "Куртка PerSize", "categoryId", 1, "price", 12900,
+                "size", "S:3, M:5, L:2", "stockLimit", 0, "status", "ACTIVE"
+        ), admin);
+        assertEquals(201, kvRes.statusCode(), kvRes.body());
+        JsonNode p2 = JsonMapper.INSTANCE.readTree(kvRes.body());
+        assertEquals(10, p2.get("stockLimit").asInt());
+        assertEquals(3, p2.get("sizes").get(0).get("stockLimit").asInt());
+        assertEquals(5, p2.get("sizes").get(1).get("stockLimit").asInt());
+        assertEquals(2, p2.get("sizes").get(2).get("stockLimit").asInt());
+
+        // Overlong single size label (>20 chars) -> 400 Bad Request, NOT 500
+        HttpResponse<String> badSize = req("POST", "/api/admin/products", Map.of(
+                "name", "Ошибка размера", "categoryId", 1, "price", 5000,
+                "size", "VERY_LONG_INVALID_SIZE_LABEL_12345", "stockLimit", 5, "status", "ACTIVE"
+        ), admin);
+        assertEquals(400, badSize.statusCode(), badSize.body());
+    }
+
+    @Test
+    @DisplayName("19. Загрузка фото товара с компьютера (POST /api/admin/uploads) и раздача по GET")
+    void adminCanUploadProductImageAndFetchIt() throws Exception {
+        String admin = login("admin@forma.store", "admin12345");
+        String clientToken = login("client@forma.store", "client12345");
+
+        // 1x1 transparent PNG in base64
+        String pngDataUrl = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=";
+
+        // Non-admin blocked (403)
+        assertEquals(403, req("POST", "/api/admin/uploads",
+                Map.of("filename", "photo.png", "dataUrl", pngDataUrl), clientToken).statusCode());
+
+        // Unsupported MIME blocked (400)
+        assertEquals(400, req("POST", "/api/admin/uploads",
+                Map.of("filename", "hack.txt", "dataUrl", "data:text/plain;base64,SGVsbG8="), admin).statusCode());
+
+        // Valid PNG upload succeeds (201) and is served via HTTP GET (200 image/png)
+        HttpResponse<String> up = req("POST", "/api/admin/uploads",
+                Map.of("filename", "coat.png", "dataUrl", pngDataUrl), admin);
+        assertEquals(201, up.statusCode(), up.body());
+        String url = JsonMapper.INSTANCE.readTree(up.body()).get("url").asText();
+        assertTrue(url.startsWith("assets/uploads/prod-") && url.endsWith(".png"));
+
+        HttpResponse<byte[]> fetched = client.send(
+                HttpRequest.newBuilder(URI.create(baseUrl + "/" + url)).GET().build(),
+                HttpResponse.BodyHandlers.ofByteArray()
+        );
+        assertEquals(200, fetched.statusCode());
+        assertEquals("image/png", fetched.headers().firstValue("Content-Type").orElse(""));
+        assertTrue(fetched.body().length > 20);
+
+        // Clean up test file
+        java.nio.file.Files.deleteIfExists(Path.of("../frontend").toAbsolutePath().normalize().resolve(url));
+    }
 }

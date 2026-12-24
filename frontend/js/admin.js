@@ -190,12 +190,12 @@
     );
   }
 
-  function loadProducts() {
+  function loadProducts(forceCatalog) {
     setContent('<p class="account-loading">Загружаем товары…</p>');
-    return Promise.all([F.ensureCatalog(), F.api.adminProducts()])
+    return Promise.all([F.ensureCatalog(Boolean(forceCatalog)), F.api.adminProducts(), F.api.getCategories()])
       .then(function (results) {
         state.products = results[1];
-        state.categories = F.CATEGORIES || [];
+        state.categories = (results[2] && results[2].length) ? results[2] : (F.CATEGORIES || []);
         state.productsLoaded = true;
         if (state.tab === "products") renderProducts();
       })
@@ -436,14 +436,22 @@
 
   function buildProductModal(product) {
     var isEdit = Boolean(product);
+    var existingSizeStr = "";
+    if (product && Array.isArray(product.sizes) && product.sizes.length) {
+      existingSizeStr = product.sizes.map(function (s) {
+        return s.label + ":" + s.stockLimit;
+      }).join(", ");
+    } else if (product && product.size) {
+      existingSizeStr = product.size;
+    }
     var data = product || {
       name: "",
       description: "",
       categoryId: state.categories[0] ? state.categories[0].id : "",
       price: "",
-      size: "",
+      size: "S, M, L",
       color: "",
-      stockLimit: 0,
+      stockLimit: 10,
       preorderStartDate: "",
       preorderEndDate: "",
       arrivalDate: "",
@@ -479,16 +487,29 @@
       '<form id="product-form" novalidate>' +
       '<div class="field-grid">' +
       '<div class="field field--full"><label for="pf-name">Название</label><input id="pf-name" name="name" type="text" maxlength="200" value="' + F.escapeHTML(data.name) + '"><span class="field__error"></span></div>' +
-      '<div class="field"><label for="pf-category">Категория</label><select id="pf-category" name="categoryId">' + categoryOptions + "</select></div>" +
+      '<div class="field"><label for="pf-category">Категория</label><select id="pf-category" name="categoryId">' + categoryOptions + '</select><span class="field__error"></span></div>' +
       '<div class="field"><label for="pf-status">Статус</label><select id="pf-status" name="status">' + statusOptions + "</select></div>" +
-      '<div class="field"><label for="pf-price">Цена, ₽</label><input id="pf-price" name="price" type="number" min="0" step="0.01" value="' + F.escapeHTML(String(data.price)) + '"><span class="field__error"></span></div>' +
-      '<div class="field"><label for="pf-stock">Лимит предзаказа</label><input id="pf-stock" name="stockLimit" type="number" min="0" step="1" value="' + F.escapeHTML(String(data.stockLimit)) + '"><span class="field__error"></span></div>' +
-      '<div class="field"><label for="pf-size">Размеры</label><input id="pf-size" name="size" type="text" maxlength="50" placeholder="S, M, L" value="' + F.escapeHTML(data.size || "") + '"></div>' +
-      '<div class="field"><label for="pf-color">Цвет</label><input id="pf-color" name="color" type="text" maxlength="50" value="' + F.escapeHTML(data.color || "") + '"></div>' +
-      '<div class="field"><label for="pf-start">Начало предзаказа</label><input id="pf-start" name="preorderStartDate" type="date" value="' + F.escapeHTML(data.preorderStartDate || "") + '"></div>' +
-      '<div class="field"><label for="pf-end">Конец предзаказа</label><input id="pf-end" name="preorderEndDate" type="date" value="' + F.escapeHTML(data.preorderEndDate || "") + '"></div>' +
-      '<div class="field"><label for="pf-arrival">Поступление</label><input id="pf-arrival" name="arrivalDate" type="date" value="' + F.escapeHTML(data.arrivalDate || "") + '"></div>' +
-      '<div class="field field--full"><label for="pf-image">Ссылка на изображение</label><input id="pf-image" name="imageUrl" type="text" maxlength="500" placeholder="assets/products/tee-grid.svg" value="' + F.escapeHTML(data.imageUrl || "") + '"></div>' +
+      '<div class="field"><label for="pf-price">Цена, ₽</label><input id="pf-price" name="price" type="number" min="1" step="0.01" value="' + F.escapeHTML(String(data.price)) + '"><span class="field__error"></span></div>' +
+      '<div class="field"><label for="pf-stock">Общий лимит предзаказа</label><input id="pf-stock" name="stockLimit" type="number" min="0" step="1" value="' + F.escapeHTML(String(data.stockLimit)) + '"><span class="field__error"></span></div>' +
+      '<div class="field"><label for="pf-size">Размеры (или S:3, M:5, L:4)</label><input id="pf-size" name="size" type="text" maxlength="100" placeholder="S, M, L или S:3, M:5, L:4" value="' + F.escapeHTML(isEdit ? existingSizeStr : (data.size || "")) + '"><span class="field__error"></span></div>' +
+      '<div class="field"><label for="pf-color">Цвет</label><input id="pf-color" name="color" type="text" maxlength="50" value="' + F.escapeHTML(data.color || "") + '"><span class="field__error"></span></div>' +
+      '<div class="field"><label for="pf-start">Начало предзаказа</label><input id="pf-start" name="preorderStartDate" type="date" value="' + F.escapeHTML(data.preorderStartDate || "") + '"><span class="field__error"></span></div>' +
+      '<div class="field"><label for="pf-end">Конец предзаказа</label><input id="pf-end" name="preorderEndDate" type="date" value="' + F.escapeHTML(data.preorderEndDate || "") + '"><span class="field__error"></span></div>' +
+      '<div class="field"><label for="pf-arrival">Поступление</label><input id="pf-arrival" name="arrivalDate" type="date" value="' + F.escapeHTML(data.arrivalDate || "") + '"><span class="field__error"></span></div>' +
+      '<div class="field field--full">' +
+      '<label for="pf-image">Фото товара</label>' +
+      '<div class="upload-field">' +
+      '<div class="upload-preview"><img id="pf-image-preview" src="' + F.escapeHTML(data.imageUrl || "assets/favicon.svg") + '" alt="Превью"></div>' +
+      '<div class="upload-controls">' +
+      '<div class="upload-controls__row">' +
+      '<label class="btn btn--outline btn--compact upload-pick" for="pf-image-file">Выбрать файл с компьютера</label>' +
+      '<input id="pf-image-file" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/gif" hidden>' +
+      '<span class="upload-hint" id="pf-upload-status">PNG, JPG, WEBP, SVG до 5 МБ</span>' +
+      "</div>" +
+      '<input id="pf-image" name="imageUrl" type="text" maxlength="500" placeholder="или вставьте URL / assets/products/tee-grid.svg" value="' + F.escapeHTML(data.imageUrl || "") + '">' +
+      "</div>" +
+      "</div>" +
+      '<span class="field__error"></span></div>' +
       '<div class="field field--full"><label for="pf-description">Описание</label><textarea id="pf-description" name="description" rows="4">' + F.escapeHTML(data.description || "") + "</textarea></div>" +
       "</div>" +
       '<div class="form-status" id="product-form-status" hidden></div>' +
@@ -518,6 +539,65 @@
     var formStatus = modal.querySelector("#product-form-status");
     var submit = form.querySelector("button[type=submit]");
     var submitText = submit.textContent;
+    var fileInput = modal.querySelector("#pf-image-file");
+    var imageInput = modal.querySelector("#pf-image");
+    var previewImg = modal.querySelector("#pf-image-preview");
+    var uploadStatus = modal.querySelector("#pf-upload-status");
+    var uploading = false;
+
+    imageInput.addEventListener("input", function () {
+      var val = imageInput.value.trim();
+      previewImg.src = val || "assets/favicon.svg";
+    });
+
+    fileInput.addEventListener("change", function () {
+      var file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+      if (file.size > 5 * 1024 * 1024) {
+        uploadStatus.textContent = "Файл больше 5 МБ";
+        uploadStatus.classList.add("is-error");
+        return;
+      }
+      uploading = true;
+      uploadStatus.classList.remove("is-error");
+      uploadStatus.textContent = "Загружаем " + file.name + "…";
+      submit.disabled = true;
+
+      var reader = new FileReader();
+      reader.onload = function () {
+        var dataUrl = String(reader.result || "");
+        previewImg.src = dataUrl;
+        F.api.uploadImage(file.name, dataUrl)
+          .then(function (res) {
+            imageInput.value = res.url;
+            previewImg.src = res.url;
+            uploadStatus.textContent = "Загружено: " + file.name;
+            uploading = false;
+            submit.disabled = false;
+          })
+          .catch(function (err) {
+            uploadStatus.textContent = "Ошибка: " + err.message;
+            uploadStatus.classList.add("is-error");
+            uploading = false;
+            submit.disabled = false;
+          });
+      };
+      reader.onerror = function () {
+        uploadStatus.textContent = "Не удалось прочитать файл";
+        uploadStatus.classList.add("is-error");
+        uploading = false;
+        submit.disabled = false;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function clearErrors() {
+      form.querySelectorAll(".field.has-error").forEach(function (el) {
+        el.classList.remove("has-error");
+        var err = el.querySelector(".field__error");
+        if (err) err.textContent = "";
+      });
+    }
 
     function fail(message) {
       formStatus.className = "form-status is-error";
@@ -529,7 +609,9 @@
 
     form.addEventListener("submit", function (event) {
       event.preventDefault();
+      if (uploading) return fail("Дождитесь завершения загрузки изображения");
       formStatus.hidden = true;
+      clearErrors();
 
       var values = {
         name: form.elements.name.value.trim(),
@@ -548,10 +630,13 @@
 
       if (!values.name) return fail("Укажите название товара");
       if (!values.categoryId) return fail("Выберите категорию");
-      if (values.price === "" || Number(values.price) < 0) return fail("Укажите корректную цену");
+      if (values.price === "" || Number(values.price) <= 0) return fail("Цена должна быть больше нуля");
       if (values.stockLimit === "" || Number(values.stockLimit) < 0) return fail("Укажите корректный лимит");
       if (values.preorderStartDate && values.preorderEndDate && values.preorderEndDate < values.preorderStartDate) {
         return fail("Дата окончания предзаказа раньше даты начала");
+      }
+      if (values.preorderEndDate && values.arrivalDate && values.arrivalDate < values.preorderEndDate) {
+        return fail("Дата поступления не может быть раньше окончания предзаказа");
       }
 
       var payload = {
@@ -580,11 +665,13 @@
         .then(function () {
           close();
           F.toast(isEdit ? "Товар обновлён" : "Товар создан");
-          return loadProducts();
+          return loadProducts(true);
         })
         .catch(function (error) {
+          var detailMsgs = [];
           if (error.details) {
             Object.keys(error.details).forEach(function (name) {
+              detailMsgs.push(error.details[name]);
               var input = form.elements[name];
               if (input && input.closest(".field")) {
                 var wrapper = input.closest(".field");
@@ -594,7 +681,7 @@
               }
             });
           }
-          fail(error.message);
+          fail(detailMsgs.length ? detailMsgs.join(". ") : error.message);
         });
     });
   }

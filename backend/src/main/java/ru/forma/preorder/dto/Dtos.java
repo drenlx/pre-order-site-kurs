@@ -60,6 +60,9 @@ public final class Dtos {
             ProductStatus status, String imageUrl
     ) {}
 
+    public record ImageUploadRequest(String filename, String dataUrl) {}
+    public record ImageUploadResponse(String url, String filename, long sizeBytes) {}
+
     public record ProductResponse(
             Long id, String name, String description, BigDecimal price, String size, String color,
             Integer stockLimit, Integer reservedQuantity, Integer soldQuantity, Integer availableQuantity,

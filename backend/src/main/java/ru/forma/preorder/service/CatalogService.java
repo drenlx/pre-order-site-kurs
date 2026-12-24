@@ -75,7 +75,7 @@ public class CatalogService {
 
             Map<String, Integer> sizeMap = extractSizeLimits(req);
             int totalStock = sizeMap.values().stream().mapToInt(Integer::intValue).sum();
-            String sizeLabels = String.join(", ", sizeMap.keySet());
+            String sizeLabels = truncateSizeSummary(String.join(", ", sizeMap.keySet()));
 
             Product saved = productRepository.insert(
                     req.categoryId(),
@@ -109,7 +109,7 @@ public class CatalogService {
 
             Map<String, Integer> sizeMap = extractSizeLimits(req);
             int totalStock = sizeMap.values().stream().mapToInt(Integer::intValue).sum();
-            String sizeLabels = String.join(", ", sizeMap.keySet());
+            String sizeLabels = truncateSizeSummary(String.join(", ", sizeMap.keySet()));
 
             productRepository.update(
                     id,
@@ -179,36 +179,98 @@ public class CatalogService {
         if (req.sizes() != null && !req.sizes().isEmpty()) {
             for (Dtos.SizeStockRequest s : req.sizes()) {
                 if (s == null || s.label() == null || s.label().isBlank()) continue;
-                String label = s.label().trim().toUpperCase(Locale.ROOT);
+                String label = validateSizeLabel(s.label());
                 int lim = s.stockLimit() == null ? 0 : Math.max(0, s.stockLimit());
                 result.put(label, lim);
             }
         }
         if (result.isEmpty()) {
             int fallback = req.stockLimit() == null ? 0 : Math.max(0, req.stockLimit());
-            String raw = (req.size() == null || req.size().isBlank()) ? "ONE SIZE" : req.size();
-            String[] parts = raw.split(",");
-            List<String> clean = new ArrayList<>();
-            for (String p : parts) {
-                String t = p.trim().toUpperCase(Locale.ROOT);
-                if (!t.isEmpty()) clean.add(t);
+            String raw = (req.size() == null || req.size().isBlank()) ? "ONE SIZE" : req.size().trim();
+            String normalized = raw.replaceAll("(?i)\\bONE\\s+SIZE\\b", "ONE_SIZE");
+            String[] tokens = normalized.contains(",") || normalized.contains(";") || normalized.contains("/")
+                    ? normalized.split("[,;/]+")
+                    : normalized.split("\\s+");
+
+            List<String> labelsWithoutCounts = new ArrayList<>();
+            boolean hasExplicitCounts = false;
+            for (String tok : tokens) {
+                String t = tok.trim();
+                if (t.isEmpty()) continue;
+                if (t.contains(":") || t.contains("=")) {
+                    String[] kv = t.split("[:=]", 2);
+                    String label = validateSizeLabel(kv[0].replace("ONE_SIZE", "ONE SIZE"));
+                    int cnt;
+                    try {
+                        cnt = Math.max(0, Integer.parseInt(kv[1].trim()));
+                    } catch (NumberFormatException e) {
+                        throw ApiException.validation("Ошибка валидации размеров",
+                                Map.of("size", "Некорректное количество для размера «" + label + "»"));
+                    }
+                    result.put(label, cnt);
+                    hasExplicitCounts = true;
+                } else {
+                    String label = validateSizeLabel(t.replace("ONE_SIZE", "ONE SIZE"));
+                    if (!labelsWithoutCounts.contains(label)) {
+                        labelsWithoutCounts.add(label);
+                    }
+                }
             }
-            if (clean.isEmpty()) clean.add("ONE SIZE");
-            int base = fallback / clean.size();
-            int rem = fallback % clean.size();
-            for (int i = 0; i < clean.size(); i++) {
-                result.put(clean.get(i), base + (i < rem ? 1 : 0));
+
+            if (!hasExplicitCounts) {
+                if (labelsWithoutCounts.isEmpty()) labelsWithoutCounts.add("ONE SIZE");
+                int base = fallback / labelsWithoutCounts.size();
+                int rem = fallback % labelsWithoutCounts.size();
+                for (int i = 0; i < labelsWithoutCounts.size(); i++) {
+                    result.put(labelsWithoutCounts.get(i), base + (i < rem ? 1 : 0));
+                }
+            } else {
+                for (String label : labelsWithoutCounts) {
+                    result.putIfAbsent(label, 0);
+                }
             }
         }
         return result;
     }
 
+    private String validateSizeLabel(String raw) {
+        String label = raw.trim().toUpperCase(Locale.ROOT);
+        if (label.isEmpty()) {
+            throw ApiException.validation("Ошибка валидации размеров", Map.of("size", "Название размера не может быть пустым"));
+        }
+        if (label.length() > 20) {
+            throw ApiException.validation("Ошибка валидации размеров",
+                    Map.of("size", "Название одного размера не может превышать 20 символов (разделяйте размеры запятой или пробелом)"));
+        }
+        return label;
+    }
+
+    private String truncateSizeSummary(String labels) {
+        if (labels == null || labels.isBlank()) return "ONE SIZE";
+        return labels.length() <= 50 ? labels : labels.substring(0, 50);
+    }
+
     private void validateProductRequest(Dtos.ProductRequest req) {
         if (req == null) throw ApiException.badRequest("Тело запроса не заполнено");
         Map<String, String> errors = new LinkedHashMap<>();
-        if (req.name() == null || req.name().isBlank()) errors.put("name", "Название товара обязательно");
+        if (req.name() == null || req.name().isBlank()) {
+            errors.put("name", "Название товара обязательно");
+        } else if (req.name().trim().length() > 200) {
+            errors.put("name", "Название товара не может превышать 200 символов");
+        }
         if (req.categoryId() == null) errors.put("categoryId", "Категория обязательна");
-        if (req.price() == null || req.price().compareTo(BigDecimal.ZERO) <= 0) errors.put("price", "Цена должна быть больше нуля");
+        if (req.price() == null || req.price().compareTo(BigDecimal.ZERO) <= 0) {
+            errors.put("price", "Цена должна быть больше нуля");
+        }
+        if (req.stockLimit() != null && req.stockLimit() < 0) {
+            errors.put("stockLimit", "Лимит предзаказа не может быть отрицательным");
+        }
+        if (req.color() != null && req.color().trim().length() > 50) {
+            errors.put("color", "Цвет не может превышать 50 символов");
+        }
+        if (req.imageUrl() != null && req.imageUrl().trim().length() > 500) {
+            errors.put("imageUrl", "Ссылка на изображение не может превышать 500 символов");
+        }
         if (req.preorderStartDate() != null && req.preorderEndDate() != null && req.preorderEndDate().isBefore(req.preorderStartDate())) {
             errors.put("preorderEndDate", "Дата окончания предзаказа не может быть раньше даты начала");
         }
